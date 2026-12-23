@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="ru" class="still">
+<head>
+<meta charset="utf-8">
+<title>Мои привычки</title>
+<meta name="description" content="Трекер привычек: отсчёт для того, что бросаешь, стрики для того, что делаешь, и режим «Тяга» на 10 минут.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme:dark)"><meta name="theme-color" content="#e9ebee" media="(prefers-color-scheme:light)">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Привычки">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png">
+<style>
+/* Строго: чёрный, белый, стекло. Цвет привычки остаётся точкой у имени и тонкой линией */
+:root{color-scheme:light;--bg:#e9ebee;--tx:#0b0c0e;--t2:rgba(38,40,48,.76);--t3:rgba(38,40,48,.42);--ln:rgba(20,24,34,.13);--f1:rgba(20,24,34,.075);--f2:rgba(20,24,34,.15);--hi:#0b0c0e;--no:#fff;--red:#c40012;--redf:#c40012;
+--pane:rgba(246,248,250,.62);--bf:blur(30px) saturate(1.6) brightness(1.12);--bb:blur(13px) saturate(1.5) brightness(1.08);--rim:rgba(255,255,255,.95);--rim2:rgba(255,255,255,.55);--edge:rgba(233,235,238,.86);--dim:rgba(20,24,34,.26);--drop:0 14px 44px rgba(20,24,34,.20);
+--pink:#d6004a;--redc:#d32018;--orange:#b85a00;--lemon:#8f6d00;--lime:#1d8038;--mint:#007a72;--sky:#0062d6;--lilac:#8a35c9;
+--st:0px;--sb:18px;--s1:cubic-bezier(.2,1.1,.3,1);--d1:300ms;--s2:cubic-bezier(.2,1.1,.3,1);--d2:560ms}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#000;--tx:#fff;--t2:rgba(235,236,245,.76);--t3:rgba(235,236,245,.36);--ln:rgba(255,255,255,.13);--f1:rgba(255,255,255,.10);--f2:rgba(255,255,255,.18);--hi:#fff;--no:#000;--red:#ff6b62;--redf:#d5121e;--pane:rgba(34,35,39,.52);--bf:blur(30px) saturate(1.7) brightness(.62);--bb:blur(13px) saturate(1.5) brightness(.52);--rim:rgba(255,255,255,.55);--rim2:rgba(255,255,255,.05);--edge:rgba(0,0,0,.72);--dim:rgba(0,0,0,.44);--drop:0 18px 60px rgba(0,0,0,.55);--pink:#ff375f;--redc:#ff453a;--orange:#ff9f0a;--lemon:#ffd60a;--lime:#30d158;--mint:#63e6e2;--sky:#3f9bff;--lilac:#bf5af2}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#000;--tx:#fff;--t2:rgba(235,236,245,.76);--t3:rgba(235,236,245,.36);--ln:rgba(255,255,255,.13);--f1:rgba(255,255,255,.10);--f2:rgba(255,255,255,.18);--hi:#fff;--no:#000;--red:#ff6b62;--redf:#d5121e;--pane:rgba(34,35,39,.52);--bf:blur(30px) saturate(1.7) brightness(.62);--bb:blur(13px) saturate(1.5) brightness(.52);--rim:rgba(255,255,255,.55);--rim2:rgba(255,255,255,.05);--edge:rgba(0,0,0,.72);--dim:rgba(0,0,0,.44);--drop:0 18px 60px rgba(0,0,0,.55);--pink:#ff375f;--redc:#ff453a;--orange:#ff9f0a;--lemon:#ffd60a;--lime:#30d158;--mint:#63e6e2;--sky:#3f9bff;--lilac:#bf5af2}
+.c-pink{--c:var(--pink)}.c-red{--c:var(--redc)}.c-orange{--c:var(--orange)}.c-lemon{--c:var(--lemon)}.c-lime{--c:var(--lime)}.c-mint{--c:var(--mint)}.c-sky{--c:var(--sky)}.c-lilac{--c:var(--lilac)}
+
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:var(--bg)}
+body{color:var(--tx);font:400 17px/1.38 -apple-system,"SF Pro Text",Inter,system-ui,sans-serif;letter-spacing:-.012em;-webkit-font-smoothing:antialiased;-webkit-text-size-adjust:100%;-webkit-user-select:none;user-select:none;font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0;font-weight:inherit;font-size:inherit}h1,h2,h3{text-wrap:balance}b{font-weight:600}
+button,input,textarea{font:inherit;letter-spacing:inherit;color:inherit;border:0;background:none;padding:0;margin:0;border-radius:0;-webkit-appearance:none;appearance:none}button{cursor:pointer;touch-action:manipulation}button:disabled{cursor:default}
+[hidden]{display:none!important}:focus{outline:0}:focus-visible{outline:2px solid var(--tx);outline-offset:3px}#main:focus-visible,#sheet:focus-visible,#stage:focus-visible{outline:0}
+.ic{display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* каркас: фон стоит, страница едет, меню плавает сверху */
+#sky{position:fixed;inset:0;width:100%;height:100%}#app{position:fixed;inset:0}
+#main{position:relative;height:100%;overflow:hidden auto;overscroll-behavior:contain;scrollbar-width:none}#main::-webkit-scrollbar{display:none}
+#page{position:relative;min-height:100%;padding:var(--st) 0 calc(var(--sb) + 104px)}#gl{position:absolute;left:0;top:0;pointer-events:none}
+.view,#note{position:relative;max-width:440px;margin:0 auto;padding:0 16px}#note{padding-top:12px;font-size:15px;color:var(--t2)}
+#bar{position:absolute;left:0;right:0;bottom:0;height:calc(var(--sb) + 114px);pointer-events:none}#bar::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent,var(--edge) 86%)}
+#bar .in{position:absolute;inset:0;max-width:440px;margin:0 auto}#gn{position:absolute;inset:0;width:100%;height:100%}
+.bd{position:absolute;bottom:var(--sb);height:62px;border-radius:31px;-webkit-backdrop-filter:var(--bb);backdrop-filter:var(--bb)}.b1,#nav{left:16px;right:88px}.b2,#plus{right:16px;width:62px}
+#nav,#plus{position:absolute;bottom:var(--sb);height:62px;pointer-events:auto;border-radius:31px}#nav{touch-action:none}#plus{display:grid;place-items:center;transition:transform var(--d1) var(--s1)}#plus.dn{transform:scale(1.10)}
+.tabs{position:absolute;inset:4px;display:grid;grid-template-columns:repeat(4,1fr)}.tab{display:grid;justify-items:center;align-content:center;gap:2px;font-size:13px;line-height:15px;font-weight:500;letter-spacing:-.02em;color:var(--t2)}.tab .ic{width:24px;height:24px}
+#nav>.tabs{-webkit-mask-image:linear-gradient(90deg,#000 var(--a,0),transparent var(--a,0),transparent var(--b,0),#000 var(--b,0));mask-image:linear-gradient(90deg,#000 var(--a,0),transparent var(--a,0),transparent var(--b,0),#000 var(--b,0))}
+.lens{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);border-radius:27px;overflow:hidden;pointer-events:none}.lens .tabs{inset:0 auto 0 0;width:400%;transform-origin:0 50%}.lens .tab{color:var(--tx);font-weight:600}.lens .ic{stroke-width:2}
+
+/* запасное стекло, если WebGL нет */
+.nogl body{background:radial-gradient(120% 60% at 100% 0,#5b5f69 0,transparent 60%),radial-gradient(90% 60% at 0 100%,#3f424a 0,transparent 62%),var(--bg)}.nogl canvas{display:none}
+.nogl .g:not(.white){background:var(--f1);box-shadow:inset 0 0 0 .75px var(--ln),inset 0 1px 0 var(--rim2)}.nogl .bd{background:var(--f2)}.nogl .g.white{background:var(--hi)}.nogl .lens{background:var(--f2)}
+:root:not(.nogl) .num[data-g]{color:transparent}
+.nogl .tile.do::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--hi);clip-path:inset(calc(100% - var(--l,0)*100%) 0 0 0);transition:clip-path var(--d2) var(--s2)}
+
+/* текст */
+.soft{color:var(--t2);font-size:15px;line-height:1.42;text-wrap:pretty}.top{padding:18px 60px 0 0;min-height:54px}.top h1{font-size:17px;font-weight:600;line-height:24px}.top .soft{line-height:20px}
+.inner{padding:20px 0 18px}.inner h1{font-size:34px;line-height:40px;font-weight:700;letter-spacing:-.025em;overflow-wrap:anywhere}.inner .soft{margin-top:8px}.back+h1,.bar+h1{margin-top:14px}
+.sec{margin:30px 0 12px;font-size:20px;line-height:26px;font-weight:600;letter-spacing:-.02em}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+
+/* кнопки */
+.key{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:26px;font-weight:600;line-height:1.2;text-align:center;transition:transform var(--d1) var(--s1),opacity .2s}
+.key.dn{transform:scale(1.045)}.key:disabled{opacity:.38}.key.wide{width:100%;min-height:54px;border-radius:27px}.key.white{color:var(--no)}.key.del{color:var(--red)}
+.key.back{padding:0 16px 0 10px;gap:4px;font-weight:500}.key.round{width:44px;padding:0;border-radius:50%}
+#sheet .key,#stage .key{background:var(--f1)}#sheet .key.white,#stage .key.white{background:var(--hi)}#sheet .key.danger{background:var(--redf);color:#fff}#sheet .key{min-height:48px;border-radius:24px}
+.keys{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:2px;padding:3px;border-radius:25px}.keys .key{min-height:44px;padding:0 6px;border-radius:22px;font-size:15px;font-weight:500;color:var(--t2);transition:transform var(--d1) var(--s1),color .15s}.keys .key[aria-pressed=true]{background:var(--hi);color:var(--no);font-weight:600}.keys .key.dn{transform:scale(.97)}
+#sheet .keys{background:var(--f1)}#sheet .keys .key{background:none}#sheet .keys .key[aria-pressed=true]{background:var(--hi)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips .key{padding:0 16px;font-weight:500}.chips .key[aria-pressed=true]{background:var(--hi)!important;color:var(--no)}
+
+/* сегодня */
+.tile{position:relative}.tile h2,.nm{font-weight:600;line-height:23px;overflow-wrap:anywhere}.tile .bodyhit{position:absolute;inset:0;border-radius:inherit}.tile .more{position:absolute;right:4px;top:4px;width:44px;height:44px;display:grid;place-items:center;color:var(--t2);border-radius:50%;transition:transform var(--d1) var(--s1)}.tile .more.dn{transform:scale(1.12)}
+.dot{position:relative;padding-left:17px}.dot::before{content:"";position:absolute;left:0;top:.68em;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--c)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.tile{border-radius:28px;min-width:0}.tile.quit{grid-column:1/-1;padding:16px 18px 15px}.tile.quit h2{padding-right:40px}
+.count{display:flex;align-items:center;gap:12px;margin:8px 0 0;min-height:62px}.count .num{font-size:58px;line-height:62px;font-weight:600;letter-spacing:-.045em}.count>span{display:grid;line-height:21px}.count .u{font-weight:600}.count .r{color:var(--t2);font-size:15px}
+.tile.quit:not(.launch)>.knob{position:absolute;right:16px;top:58px;min-width:104px;min-height:48px;background:var(--f2)}
+.line{height:3px;margin:13px 0 10px;border-radius:2px;background:var(--ln);position:relative}.line i{position:absolute;left:0;top:0;bottom:0;border-radius:2px;background:var(--c);width:calc(var(--f,0)*100%);min-width:3px}.line i::after{content:"";position:absolute;right:-4px;top:-3px;width:9px;height:9px;border-radius:50%;background:var(--tx)}
+.next{display:flex;justify-content:space-between;gap:12px;font-size:15px;line-height:20px;color:var(--t2)}.next b{color:var(--tx);font-weight:500}.rec{font-size:15px;line-height:20px;color:var(--t2);margin-top:4px}.rec b{color:var(--tx);font-weight:500}
+/* одна привычка: весь экран под одно число */
+.grid.solo{display:block;margin:0}.hero.quit{padding:72px 0 0;margin-top:-54px;border-radius:0}.hero .more{right:0;top:8px;color:var(--tx)}.tile.hero h2{padding:0;text-align:center;font-size:22px;line-height:28px}.hero h2::before{display:none}
+.hero .count{display:block;margin:12px 0 0;text-align:center}.hero .count .num{display:block;height:clamp(150px,31vh,250px);font-size:clamp(150px,34vh,270px);line-height:clamp(150px,31vh,250px)}.hero .count>span{display:flex;justify-content:center;gap:8px;margin-top:14px;font-size:22px;line-height:28px}.hero .count .r{font-size:22px}
+.hero .next{margin-top:20px}.hero .foot{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;margin-top:22px;position:relative}.hero .foot .key{min-height:56px;border-radius:28px}
+/* делать: стекло наливается по мере выполнения */
+.tile.do{min-height:172px}.tile.do .hit{position:absolute;inset:0;border-radius:inherit;text-align:left;overflow:hidden}.lay{position:absolute;inset:0;display:flex;flex-direction:column;padding:15px 16px 14px}.win{position:absolute;inset:0;clip-path:inset(calc(100% - var(--l,0)*100%) 0 0 0);color:var(--no)}.nogl .win{transition:clip-path var(--d2) var(--s2)}
+.lay .nm{padding-right:24px;hyphens:auto;-webkit-hyphens:auto;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.lay .val{display:flex;align-items:center;gap:9px;margin-top:auto}.lay .num{font-size:46px;line-height:50px;font-weight:600;letter-spacing:-.045em}.lay .num.w{font-size:36px}.lay em{font-style:normal;font-size:15px;line-height:19px}.lay .st{margin-top:7px;font-size:15px;line-height:20px;opacity:.74}
+.lay .wk{display:flex;gap:6px;margin-top:auto}.wk i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;opacity:.5}.wk i.y{background:currentColor;opacity:1}.lay .em{margin-top:9px;font-weight:500;line-height:21px}
+.tile.do.done .more{color:var(--no);opacity:.7}.tile .less{position:absolute;right:6px;bottom:6px;width:44px;height:44px;display:grid;place-items:center;transition:transform var(--d1) var(--s1)}.tile .less i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--no);color:var(--hi)}.tile.do.half .lay .st,.tile.do.part .lay .st{padding-right:36px}.tile .less.dn{transform:scale(1.12)}
+.tile.do.dn{transform:scale(1.02)}.tile.do{transition:transform var(--d1) var(--s1)}
+.slots{display:flex;flex-wrap:wrap;gap:8px}.slot{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:22px;font-size:15px;font-weight:500;transition:transform var(--d1) var(--s1)}.slot .ic{color:var(--c,var(--tx));width:20px;height:20px}.slot.dn{transform:scale(1.05)}
+
+/* списки */
+.rows{border-radius:26px;overflow:hidden}.row{position:relative;display:flex;align-items:center;gap:13px;width:100%;min-height:54px;padding:8px 18px;text-align:left}.row+.row::before,.row+.row::after{content:"";position:absolute;left:18px;right:18px;top:0;height:.75px;background:var(--ln)}.row+.row::after{display:none}.row span{flex:1;min-width:0;overflow-wrap:anywhere}.row small{display:block;font-size:15px;color:var(--t2)}.row.del{color:var(--red)}button.row{transition:background .2s}button.row.dn{background:var(--f1)}button.row:disabled{opacity:.36}.rows+.rows{margin-top:10px}
+.row .x{width:44px;height:44px;margin:0 -12px 0 0;display:grid;place-items:center;color:var(--t2)}.row .txt{min-height:44px;font-weight:600}
+.launch{display:flex;align-items:center;gap:12px;min-height:84px}.launch+.launch{margin-top:10px}.tile.quit.launch{padding:14px 14px 14px 18px}.launch div{flex:1;min-width:0}.launch h2{padding:0!important}.launch .rec{margin-top:2px}.launch>.knob{min-width:112px;min-height:52px}
+.addown{display:grid;grid-template-columns:1fr 52px;gap:8px;margin-top:12px}.addown .key{width:52px;height:52px;padding:0;border-radius:50%}
+input,textarea{-webkit-user-select:text;user-select:text}.addown input,.f input,.f textarea,#sheet input{display:block;width:100%;min-width:0;height:52px;padding:0 17px;border-radius:26px;line-height:1.3}.f textarea{height:auto;min-height:84px;padding:14px 17px;resize:none}input::placeholder,textarea::placeholder{color:var(--t2);opacity:1}#sheet input,#sheet textarea{background:var(--f1);margin-top:8px}#sheet textarea{display:block;width:100%;height:84px;padding:13px 17px;border-radius:22px;font-size:16px;resize:none;-webkit-user-select:text;user-select:text}#sheet label.key{cursor:pointer}#sheet label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}::-webkit-date-and-time-value{text-align:start;margin:0}input[type=datetime-local]{padding:14px 17px}input:focus-visible,textarea:focus-visible{outline-offset:1px}
+details{margin-top:26px}summary{list-style:none;display:flex;align-items:center;justify-content:space-between;min-height:54px;padding:0 18px;border-radius:27px;font-weight:600;cursor:pointer}summary::-webkit-details-marker{display:none}details[open] summary .ic{transform:rotate(90deg)}details .soft{margin:16px 0 0}.tipline{padding:13px 2px;color:var(--t2);font-size:15px;line-height:1.45;border-bottom:.75px solid var(--ln)}.tipline b{display:block;color:var(--tx);font-size:17px;line-height:1.35}
+.meter{border-radius:26px;padding:8px 18px}.meter p{display:grid;grid-template-columns:1fr auto;gap:5px 14px;padding:10px 0 12px;font-size:15px;line-height:20px}.meter p span:last-of-type{color:var(--t2)}.meter i{grid-column:1/-1;height:3px;border-radius:2px;background:var(--ln);overflow:hidden}.meter i b{display:block;height:100%;border-radius:2px;background:var(--hi);width:calc(var(--f)*100%)}
+.strip{display:block;width:100%;padding:15px 18px 17px;border-radius:26px;text-align:left;transition:transform var(--d1) var(--s1)}.strip+.strip{margin-top:10px}.strip.dn{transform:scale(1.012)}.strip .hd{display:flex;justify-content:space-between;gap:14px;line-height:22px}.strip .hd span{color:var(--t2);font-size:15px;white-space:nowrap}
+.led{display:grid;grid-template-columns:repeat(28,1fr);gap:3px;margin-top:14px}.led i{height:22px;border-radius:4px;background:var(--f1)}.led .on{background:var(--hi)}.led .part{background:var(--t3)}.led .skip{background:none;box-shadow:inset 0 0 0 1.25px var(--t3)}.led .bad{background:var(--red)}.led .off{background:none;box-shadow:inset 0 0 0 1px var(--f1)}
+
+/* история */
+.gauge{margin:-6px 0 18px}.gauge b{display:block;font-size:22px;line-height:28px;font-weight:600}.gauge span{display:block;margin-top:4px;color:var(--t2)}
+.nums{display:grid;grid-template-columns:1fr 1fr;border-radius:26px;padding:4px 18px}.nums div{padding:13px 0 12px}.nums div:nth-child(n+3){border-top:.75px solid var(--ln)}.nums b{display:block;font-size:20px;line-height:26px}.nums span{color:var(--t2);font-size:15px;line-height:20px}
+.month{margin:24px 0 10px}.month h2{font-size:20px;font-weight:600}.cal{display:grid;grid-template-columns:repeat(7,1fr);row-gap:4px;padding:12px 12px 14px;border-radius:26px;text-align:center}.cal span{font-size:13px;line-height:26px;color:var(--t2)}.cal i,.cal button{position:relative;display:grid;place-items:center;height:44px;font-style:normal;font-size:17px;color:var(--t2)}
+.cal .on{color:var(--tx);font-weight:500}.bands{position:absolute;inset:12px 12px 14px;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:26px;grid-auto-rows:44px;row-gap:4px;opacity:.19;pointer-events:none}.bands b{margin:3px -.6px;background:var(--hi)}.bands .skip{opacity:.5}.bands .ha{margin-left:3px;border-radius:19px 0 0 19px}.bands .hz{margin-right:3px;border-radius:0 19px 19px 0}.bands .ha.hz{border-radius:19px}.cal{position:relative}.cal .bad{color:var(--red);font-weight:600}.cal .bad::after{content:"";position:absolute;bottom:5px;width:4px;height:4px;border-radius:50%;background:var(--red)}.cal .part{color:var(--tx)}.cal .part::after{content:"";position:absolute;bottom:5px;width:12px;height:2px;border-radius:1px;background:var(--tx)}.cal .now{color:var(--no)!important;font-weight:600}.cal .now{z-index:0}.cal .now::after{content:"";position:absolute;z-index:-1;inset:auto;width:38px;height:38px;border-radius:50%;background:var(--hi)}.cal .fut{opacity:.42}
+.cal+.soft,.strip+.soft{margin:12px 0 0}.ends{display:grid;gap:10px;margin-top:30px}
+
+/* формы */
+.f{display:block;margin-bottom:22px;font-size:15px;line-height:20px;color:var(--t2)}.f>span:first-child{display:block;margin:0 0 8px}.f>input,.f>textarea{margin-top:8px;font-size:17px;color:var(--tx)}.f .soft{margin:9px 0 0}.f .keys+.keys,.f .keys+input{margin-top:8px}.three{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px}.duo{display:grid;grid-template-columns:1.8fr 1fr;gap:8px}
+.cols{display:grid;grid-template-columns:repeat(8,1fr);padding:6px;border-radius:28px}.cols button{height:44px;display:grid;place-items:center;color:var(--no)}.cols button::before,.cols .ic{grid-area:1/1}.cols button::before{content:"";width:26px;height:26px;border-radius:50%;background:var(--c);transition:box-shadow .2s}.cols .ic{opacity:0;width:16px;height:16px;stroke-width:3;z-index:1}.cols [aria-pressed=true]::before{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--tx)}.cols [aria-pressed=true] .ic{opacity:1}
+.err{margin:0 2px 14px;color:var(--red);font-weight:500}.err:empty{display:none}#form>div[data-id]{margin-top:10px}
+.pick .row{min-height:60px;padding-top:10px;padding-bottom:10px}.pick .ic{color:var(--c)}.pick .row small{line-height:19px}.pick .row>.ic:last-child{color:var(--t3);width:18px}
+
+/* шторка и меню у кнопки */
+#dim{position:fixed;inset:0;z-index:20;background:var(--dim);opacity:0;pointer-events:none;transition:opacity .25s}.sheet-on #dim{opacity:1;pointer-events:auto}.pop-on #dim{background:rgba(0,0,0,.16)}
+#sheet{position:fixed;z-index:30;left:8px;right:8px;bottom:8px;max-width:424px;max-height:calc(100% - 70px - var(--st));margin:0 auto;padding:18px 18px calc(var(--sb) + 6px);overflow:hidden auto;overscroll-behavior:contain;border-radius:36px;background:var(--pane);-webkit-backdrop-filter:var(--bf);backdrop-filter:var(--bf);box-shadow:var(--drop);visibility:hidden;transform:translateY(calc(100% + 24px));transition:transform .3s cubic-bezier(.5,0,.8,.4),visibility 0s .3s}
+.sheet-on #sheet{visibility:visible;transform:none;transition:transform var(--d2) var(--s2)}
+#sheet::before,#toast::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(142deg,var(--rim),var(--rim2) 34%,var(--rim2) 66%,var(--rim));-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+#sheet>*{position:relative}#sheet>p{color:var(--t2);margin-bottom:16px}.shead{display:flex;align-items:flex-start;gap:12px;margin-bottom:8px}.shead h2{flex:1;min-width:0;font-size:22px;line-height:28px;font-weight:700;letter-spacing:-.02em;padding-top:4px;overflow-wrap:anywhere}#sheet .shead .key{width:36px;min-height:36px;padding:0;border-radius:50%;color:var(--t2)}.shead .key::after{content:"";position:absolute;inset:-6px}
+#sheet .cl{margin:18px 2px 8px;font-size:15px;color:var(--t2)}#sheet .rows{background:var(--f1);border-radius:24px}#sheet .rows+.rows{margin-top:8px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:20px}.pair.one{grid-template-columns:1fr}#sheet .err{margin:12px 2px 0}
+#sheet.pop{right:auto;bottom:auto;margin:0;width:266px;padding:6px 0;border-radius:28px;transform:scale(.18);opacity:0;transition:transform .2s cubic-bezier(.4,0,.8,.6),opacity .16s,visibility 0s .2s}.sheet-on #sheet.pop{transform:none;opacity:1;transition:transform var(--d2) var(--s2),opacity .14s}
+#sheet.pop:has(.days){width:min(326px,calc(100% - 24px))}#sheet.pop .shead{display:none}#sheet.pop .rows{background:none;border-radius:0;overflow:visible}#sheet.pop .rows+.rows{margin-top:0;border-top:6px solid var(--f1)}#sheet.pop .row{min-height:48px;padding:6px 18px}#sheet.pop .cl{margin:10px 18px 6px;font-size:13px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:0;padding:0 9px 8px}.days button{height:58px;border-radius:18px;font-size:13px;line-height:18px;color:var(--t2)}.days b{display:grid;place-items:center;width:32px;height:32px;margin:3px auto 0;border-radius:50%;font-size:15px;font-weight:500;color:var(--tx);background:var(--f1)}.days .on b{background:var(--hi);color:var(--no);font-weight:600}.days .skip b{background:none;box-shadow:inset 0 0 0 1.5px var(--t3)}.days .part b{box-shadow:inset 0 0 0 1.5px var(--tx)}
+#toast{position:fixed;z-index:41;left:50%;bottom:calc(var(--sb) + 76px);display:flex;align-items:center;gap:14px;width:max-content;max-width:calc(100% - 32px);min-height:48px;padding:6px 20px;border-radius:26px;font-size:15px;line-height:20px;background:var(--pane);-webkit-backdrop-filter:var(--bf);backdrop-filter:var(--bf);box-shadow:var(--drop);opacity:0;visibility:hidden;transform:translate(-50%,16px) scale(.9);transition:transform .22s,opacity .18s,visibility 0s .22s}#toast.up{opacity:1;visibility:visible;transform:translate(-50%,0);transition:transform var(--d2) var(--s2),opacity .18s}.sheet-on #toast,.stage-on #toast{top:calc(var(--st) + 14px);bottom:auto}#toast button{min-height:44px;margin:-4px -4px -4px 0;font-weight:600;white-space:nowrap}
+
+/* тяга */
+#stage{position:fixed;inset:0;z-index:10;overflow:hidden}#gs{position:absolute;inset:0;width:100%;height:100%}#stage.flat{background:var(--bg)}#stage.flat #gs{display:none}#stage.flat #u-t{color:var(--tx)}
+#stage .ui{position:relative;display:flex;flex-direction:column;height:100%;max-width:440px;margin:0 auto;padding:calc(var(--st) + 12px) 16px calc(var(--sb) + 6px);overflow:hidden auto;scrollbar-width:none}.ubar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}.ubar h2{font-weight:600;text-align:right;overflow-wrap:anywhere;padding-right:4px}#stage .ubar .key{background:var(--f2)}
+#u-t{flex:none;height:clamp(86px,17.5vh,142px);margin-top:clamp(16px,5vh,42px);font-size:clamp(86px,19vh,150px);line-height:clamp(86px,17.5vh,142px);font-weight:600;letter-spacing:-.04em;text-align:center}#u-w{margin:12px auto 0;max-width:320px;text-align:center;color:var(--t2);text-wrap:balance}
+.tip{flex:1;display:flex;flex-direction:column;justify-content:center;padding:18px 0}.tip h3{font-size:22px;line-height:28px;font-weight:600;letter-spacing:-.02em}.tip h3+p{margin-top:8px;line-height:1.44}.tip .chips{margin-top:14px}.tip .pair{margin-top:18px}.badge{display:inline-block;margin-bottom:8px;font-size:15px;color:var(--t2)}
+.acts{display:grid;gap:6px}.acts .key{min-height:56px;border-radius:28px}#stage .acts .key:last-child{background:none;min-height:46px;color:var(--t2)}
+.ui>*{opacity:0;transform:translateY(16px);transition:opacity .15s,transform .15s}.ui>.in{opacity:1;transform:none;transition:opacity .32s,transform var(--d2) var(--s2)}
+.air{position:relative;width:132px;height:132px;margin:18px auto 0;display:grid;place-items:center}.air i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.34),rgba(255,255,255,.05) 46%,rgba(255,255,255,.16));box-shadow:inset 0 0 0 1px rgba(255,255,255,.34),inset 0 0 22px rgba(255,255,255,.16);animation:br 10s ease-in-out infinite}.air span{grid-area:1/1;font-weight:500;animation:ba 10s infinite}.air .b{animation-name:bb}@keyframes br{0%,100%{transform:scale(.5)}40%{transform:none}}@keyframes ba{0%,36%{opacity:1}42%,96%{opacity:0}}@keyframes bb{0%,38%{opacity:0}44%,95%{opacity:1}100%{opacity:0}}
+.still *{transition:none!important}
+@media(max-width:350px){.tab{font-size:13px;letter-spacing:-.04em}.hero .foot{gap:8px}}
+@media(max-height:600px){.hero.quit{padding-top:58px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}.air .b{display:none}.air .a::after{content:" 4, выдох 6"}}
+/* своя страница: отступы под часы и под полоску внизу */
+:root{--st:env(safe-area-inset-top,0px);--sb:max(18px,calc(env(safe-area-inset-bottom,0px) - 8px))}
+.top{padding-top:max(6px,calc(18px - var(--st)))}.inner{padding-top:max(8px,calc(20px - var(--st)))}
+body::after{content:"";position:fixed;z-index:5;left:0;right:0;top:0;height:calc(var(--st)*1.3);pointer-events:none;background:linear-gradient(rgba(20,24,34,.46) 30%,transparent)}
+@media(prefers-color-scheme:dark){body::after{background:linear-gradient(rgba(0,0,0,.80) 40%,transparent)}}
+</style>
+</head>
+<body>
+<script>
+globalThis.SOLO=1;
+/* айфон показывает эту картинку, пока трекер открывается со значка: без неё был бы белый экран */
+if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&!navigator.standalone){const c=document.createElement('canvas'),k=devicePixelRatio,x=c.getContext('2d');c.width=screen.width*k;c.height=screen.height*k;x.fillStyle=matchMedia('(prefers-color-scheme:dark)').matches?'#000':'#e9ebee';x.fillRect(0,0,c.width,c.height);const l=document.createElement('link');l.rel='apple-touch-startup-image';l.href=c.toDataURL();document.head.append(l)}
+</script>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="app">
+  <main id="main" tabindex="-1"><div id="page">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <p id="note" role="status" hidden></p>
+    <section class="view" id="v-today"><header class="top"><h1>Мои привычки</h1><p class="soft">Загружаю…</p></header></section>
+    <section class="view" id="v-pull" hidden></section><section class="view" id="v-sum" hidden></section><section class="view" id="v-more" hidden></section>
+    <section class="view" id="v-add" hidden></section><section class="view" id="v-own" hidden></section><section class="view" id="v-hist" hidden></section>
+  </div></main>
+  <div id="bar"><div class="in"><i class="bd b1"></i><i class="bd b2"></i><canvas id="gn" aria-hidden="true"></canvas>
+    <nav id="nav" aria-label="Разделы"></nav><button id="plus" data-p data-a="go" data-to="add" aria-label="Добавить привычку"></button></div></div>
+</div>
+<div id="dim" data-a="shut"></div>
+<div id="stage" hidden role="dialog" aria-modal="true" aria-labelledby="u-n" tabindex="-1"><canvas id="gs" aria-hidden="true"></canvas><div class="ui">
+  <header class="ubar"><span id="u-b"></span><h2 id="u-n"></h2></header>
+  <div id="u-t" class="num" data-g="timer" role="timer"></div>
+  <p id="u-w"></p>
+  <section class="tip" aria-live="polite"><div id="u-c"></div></section>
+  <div class="acts" id="u-a"></div>
+</div></div>
+<section id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" tabindex="-1"></section>
+<div id="toast" role="status"><span></span><button data-a="undo">Отменить</button></div>
+
+<script>
+/* Тексты режима «Тяга». Обычный скрипт: один глобальный const TIPS_DATA, без модулей и DOM.
+   Как выбирать совет:
+   - вид: cats 'any' или вид из названия привычки. Название может подойти к нескольким видам («Пиво и чипсы»), бери все;
+   - время: when 'any' или нужное ('day' / 'night');
+   - причина: если она выбрана, показывай советы, у которых она есть в why. При «Голоде» только их: там всегда про еду;
+   - советы только с company / party без выбранной причины не показывай: ночью в одиночку они мимо;
+   - 'alco-doctor' про безопасность, why у него пустой: для алкоголя показывай его первым.
+   - sec не больше 300: прогулка, квест и сон длиннее, они идут по главному таймеру или по будильнику.
+   Факты для sweet и food: в источнике нет минут, только «растёт, потом спадает», не подписывай их «сколько длится».
+   Проверка: node check.js. Откуда взяты факты: SOURCES.md. */
+const TIPS_DATA = (() => {
+  // \b в JS не считает кириллицу буквами, поэтому границы слов заданы вручную (и без lookbehind: его нет в старых Safari)
+  const L = "a-zа-яёіїєґ'’", END = `(?![${L}])`;
+  const words = (list, not) => new RegExp(
+    (not ? `^(?!.*(?:${not}))(?:.*[^${L}])?` : `(?:^|[^${L}])`) + `(?:${list.join('|')})`, 'i');
+
+  const cats = [
+    { id: 'sweet', name: 'Сладкое', re: words([
+      `сладк(?:ое|ого|ому|ом|им|ие|их|ими|ая|ую|ой|ий)${END}(?!\\s+(?:\\S+\\s+)?(?:сон|сны|снов|сна)${END})`,
+      `солодк(?:е|ого|ому|им|і|их|ими|а|у|ої|ою|ий)${END}(?!\\s+(?:\\S+\\s+)?(?:сон|сни|снів|сну)${END})`,
+      'сладост', 'сладеньк', 'сладкоеж', 'солодощ', 'солоденьк', 'вкусняш', 'смаколик',
+      'конфет', 'цукерк', 'цукерок', 'цукор', 'цукр', 'сахар', 'шоколад', 'печень(?:е|я|ю|к|ем|ям)', 'печенек', 'печив',
+      'торт(?!и[лі])', 'пирожн(?:ое|ого|ые|ых|ым)', 'тістечк', 'тістечок', 'десерт', 'морожен', 'морозив', 'мармелад',
+      'зеф[иі]р', 'халв', 'ваф(?:л|ель)', 'пряни[кч]', 'карамел', 'леден(?:ец|ц)', 'льодяник', 'чупа', 'батончик', 'нутел',
+      'кекс', '[эе]клер', 'сироп', 'пончик', 'круас+ан', 'сгущ[её]н', 'згущ', 'варень[ея]', 'варення',
+      'выпечк', 'випічк', 'булочк', 'булк', 'плюшк', 'мучн(?:ое|ого)', 'борошнян',
+      'газировк', 'газованк', 'газовк', 'лимонад', 'пепс[иі]', 'pepsi', 'спрайт', `фант[аыуи]${END}`,
+      `кол(?:а|ы|у|е|и|ой|ою)${END}`, 'coca', 'cola']) },
+    { id: 'smoke', name: 'Курение', re: words([
+      `(?:за|пере|по|вы|до|на)?кур(?:ени|ит|ишь|ю${END}|ят|ив|ев|нут|яг|ящ|ил[аи]?${END}|илк)`, 'курінн', 'перекур',
+      `палити${END}`, 'палінн', `палю${END}`, `пар(?:ить|ити|ю|ение|іння)${END}`,
+      'сигар', `сиг[иу]${END}`, 'сижк', 'цигар', 'пап[иі]рос', 'табак', 'тютюн', 'н[иі]котин', 'снюс', 'кальян',
+      'в[еэ]йп', 'vap(?:e|ing)', 'айкос', 'iqos', 'одноразк', '[эе]лектронк', 'самокрут', 'hqd', 'juul']) },
+    { id: 'energy', name: 'Энергетики и кофе', re: words([
+      '[эе]нергет', 'энергос', 'энерджи', 'energy', 'ред[\\s-]?бул', 'red\\s?bull', 'монст(?:р|ер)', 'monster',
+      `б[её]рн${END}`, `burn${END}`, 'адренал[иі]н', 'adrenal',
+      'коф[её]', 'coffee', `кав(?:а|и|у|і|ою|усі|усю)${END}`, 'капуч', `лат+е${END}`, '[эе]спрес', 'американо', `раф${END}`]) },
+    { id: 'phone', name: 'Телефон и соцсети', re: words([
+      'телефон', 'смартфон', 'айфон', 'iphone', '[гґ]аджет', '[эе]кран', '[иі]нтернет',
+      'соц\\.?[\\s-]*сет', 'социальн\\S*\\s+сет', 'соц\\.?[\\s-]*мереж', 'соціальн\\S*\\s+мереж',
+      'р[иі]л[сз]', 'reels', 'шортс', 'shorts', 'стор[иі]с', 'stories', `лент(?:а|ы|у|е|ой)${END}`, 'стрічк',
+      'т[иі]к[\\s-]?ток', 'tik[\\s-]?tok', '[иі]нстаг', 'instagram', `[иі]нст(?:а|ы|у|е|и|і|ой)${END}`,
+      'ют(?:у|ю|ью)б', 'youtube', 'тв[иі]т+ер', 'twitter', 'фейсбук', 'facebook', `вк${END}`, `vk${END}`, 'вконтакт',
+      'телеграм', 'telegram', `телег[аиуеі]${END}`, `тг${END}`, 'пинтерест', 'pinterest', `тв[иі]ч${END}`, 'twitch', 'threads',
+      '(?:дум)?скрол', '(?:doom)?scroll', 'залип', `(?:про)?листать${END}`, `гортати${END}`,
+      `мем(?:ы|ов|ами|и|ів)${END}`, `чат(?:ы|ов|ах|и|ів)${END}`, 'новост', `новини${END}`]) },
+    { id: 'food', name: 'Фастфуд', re: words([
+      'фаст[\\s-]*фуд', 'fast[\\s-]*food', 'макд', 'mcd', `(?:в|у|из|з)\\s+мак[ауе]?${END}`, 'kfc', 'кфс',
+      '(?:гам|чиз|чикен)?бургер', 'burger', 'шаурм', 'шаверм', 'шавух', `шав[ауы]${END}`, 'пицц', 'піц', 'pizza',
+      `фр[иі]${END}`, 'ч[иі]пс', 'сн[еэ]к', 'сухарик', 'наг+етс', 'хот[\\s-]*дог', 'доставк', 'джанк', 'junk',
+      'жарен(?:ое|ого|ой)', 'жирн(?:ое|ого|ой)', 'смажен(?:е|ого|ої)', 'вредн\\S*\\s+ед', 'вредняш', 'шкідлив\\S*\\s+їж',
+      'доширак', 'дошик', 'мивин', 'рол+тон', 'полуфабрикат', 'напівфабрикат']) },
+    { id: 'game', name: 'Игры', re: words([
+      `(?:видео|онлайн)?-?игр(?:а|ы|у|е|ой|ам|ами|ах|ушк[аиу]|ушек)?${END}`,
+      `(?:по|на|за)?игра(?:ть|ю|ться)${END}(?!\\s+(?:на\\s+(?!тел|комп|ноут|пк|прист|плойк)|со?\\s|в\\s+(?:футб|волейб|баскет|тенн|хокк|шахм|шашк|настол|бадм|театр)))`,
+      `(?:відео|онлайн)?-?(?:ігр(?:и|ам|ами|ах|ашк[аиу])|ігор)${END}`, `гр(?:а|и|у|і|ою)${END}`,
+      `(?:по|за)?гра(?:ти|ю)${END}(?!\\s+(?:на\\s+(?!тел|комп|ноут|пк|прист)|зі?\\s|[ув]\\s+(?:футб|волейб|баскет|теніс|хок|шах|настіл)))`,
+      'гейм', `gam(?:e|es|ing)${END}`, `дот(?:а|ы|у|е|ка|ки|ку|ке)${END}`, 'dota',
+      `(?:кс|cs)(?:[\\s:-]?(?:го|go|2))?${END}`, 'counter', `контр[ауые]${END}`, 'контр[\\s-]?страйк', 'валорант', 'valorant',
+      'майнкрафт', 'minecraft', 'роблокс', 'roblox', `лол${END}`, 'лиг\\S*\\s+легенд', 'фортнайт', 'fortnite', 'п[уа]бг', 'pubg',
+      'бравл', 'brawl', 'геншин', 'genshin', `танк(?:и|ов|ах|ами|ів)${END}`, 'варкрафт', 'warcraft', `гта${END}`, 'gta',
+      'плойк', 'плейстейш', 'playstation', 'ps[\\s-]?[45]', 'приставк', 'xbox', 'иксбокс', `стим[ае]?${END}`, 'steam',
+      `катк[аиу]${END}`, 'задрот', 'стенд[оа]ф', 'standoff', `фиф[ауы]${END}`, 'fifa', 'клеш', 'clash'],
+      `азарт|казино|покер|(?:^|[^${L}])ставк`) },
+    { id: 'alcohol', name: 'Алкоголь', re: words([
+      'алк[оа]', 'alcohol', 'бухл', 'бух(?:ать|ати|аю|ич|ой)', 'выпив', 'випив', 'спиртн', `спирт${END}`, 'пьян', 'пияч', 'пиятик',
+      `пив(?:о|а|у|ом|е|ко|ка|ку|ком|це|ця|чик\\S*|ас\\S*)${END}`, `вин(?:о|а|ом|е|цо|ца|це|ишк\\S*)${END}`,
+      'водк', 'водочк', 'горілк', 'горілочк', 'самогон', `в[иі]ск[иі]${END}`, 'коньяк', 'шампанс', 'сидр', 'л[иі]к[её]р',
+      'тек[иі]л', 'просек+о', 'март[иі]н[иі]', 'настойк', 'наливк', 'beer', `wine${END}`, 'vodka', 'whisk',
+      'трезв(?:ост|ы|ая|ен)', 'тверез', 'сух(?:ой|ий)\\s+(?:январ|месяц|закон|січ|місяц)',
+      `(?:не|брос\\S*|перест\\S*|хватит|завяз\\S*|кину\\S*|кида\\S*|меньше|менше|припин\\S*|годі)\\s+(?:больше\\s+|більше\\s+)?(?:пить|пити|пью|п['’]ю)(?=\\s*(?:$|[.,;:!?()]|по\\s|совсем|вообще|дома|больше|зовсім|взагалі|вдома|більше))`]) },
+  ];
+
+  const why = [
+    { id: 'bored', name: 'Скука' },
+    { id: 'stress', name: 'Стресс' },
+    { id: 'hunger', name: 'Голод' },
+    { id: 'sleepy', name: 'Недосып' },
+    { id: 'company', name: 'Компания' },
+    { id: 'party', name: 'Праздник' },
+    { id: 'just', name: 'Просто хочется' },
+  ];
+
+  const any = ['any'];
+  const tips = [
+    // Для любой привычки
+    { id: 'water', t: 'Выпей стакан воды',
+      d: 'Маленькими глотками, растяни на минуту. Рот и руки заняты, а тяга тем временем стареет.',
+      cats: any, why: ['just', 'bored', 'company', 'party'], when: 'any', kind: 'do', sec: 60 },
+    { id: 'not-now', t: 'Скажи тяге: «Не сейчас»',
+      d: 'Про «никогда» решать не нужно. Договорись с собой только на эти десять минут, дальше видно будет.',
+      cats: any, why: ['just', 'company', 'party'], when: 'any', kind: 'think', sec: 0 },
+    { id: 'rate', t: 'Оцени тягу от 1 до 10',
+      d: 'И найди, где она сидит: в горле, в руках, в животе. Через минуту оцени снова и сравни.',
+      cats: any, why: ['just', 'stress', 'company'], when: 'any', kind: 'think', sec: 60 },
+    { id: 'long-exhale', t: 'Выдыхай дольше, чем вдыхаешь',
+      d: 'Вдох на четыре счёта, выдох на шесть, мягко. Если закружится голова, дыши как обычно.',
+      cats: any, why: ['stress', 'sleepy', 'just'], when: 'any', kind: 'breathe', sec: 90 },
+    { id: 'ten-breaths', t: 'Сосчитай десять выдохов',
+      d: 'Вдохи не считаем, они бесплатные. Если счёт убежит, начни с одного, это не экзамен.',
+      cats: any, why: ['stress', 'sleepy'], when: 'any', kind: 'breathe', sec: 60 },
+    { id: 'jaw', t: 'Расслабь плечи и челюсть',
+      d: 'Скорее всего, плечи сейчас у ушей, а зубы сжаты. Опусти, разожми и трижды медленно выдохни.',
+      cats: any, why: ['stress', 'sleepy'], when: 'any', kind: 'breathe', sec: 60 },
+    { id: 'walk', t: 'Пройдись десять минут',
+      d: 'Вокруг дома, по парку, до дальней остановки и обратно. Наушники берём, в магазин не заходим.',
+      cats: any, why: ['bored', 'stress', 'sleepy', 'just'], when: 'day', kind: 'do', sec: 0 },
+    { id: 'socks', t: 'Походи по комнате в носках',
+      d: 'Десять раз от стены до стены, тихо, как ниндзя. Ночью это засчитывается за прогулку.',
+      cats: any, why: ['bored', 'stress', 'just'], when: 'night', kind: 'do', sec: 120 },
+    { id: 'shower', t: 'Прими тёплый душ',
+      d: 'Пять минут без спешки. Под душем не поешь, не покуришь и ленту не полистаешь.',
+      cats: any, why: ['stress', 'sleepy', 'just'], when: 'any', kind: 'do', sec: 300 },
+    { id: 'draw-bike', t: 'Нарисуй велосипед по памяти',
+      d: 'Рама и цепь обычно выходят странно. Пока разбираешься, куда их, голова занята делом.',
+      cats: any, why: ['bored', 'just'], when: 'any', kind: 'do', sec: 180 },
+    { id: 'five-sounds', t: 'Поймай на слух пять звуков',
+      d: 'Закрой глаза и собирай: часы, трубы, машина вдалеке, своё дыхание. Пятый обычно самый тихий.',
+      cats: any, why: ['bored', 'stress', 'sleepy', 'just'], when: 'any', kind: 'think', sec: 90 },
+    { id: 'road-to-school', t: 'Пройди в уме дорогу до школы',
+      d: 'Все повороты, вывески, та собака у забора. Спешить некуда, на первый урок уже не успеть.',
+      cats: any, why: ['bored', 'sleepy', 'just'], when: 'night', kind: 'think', sec: 180 },
+    { id: 'other-seat', t: 'Пересядь в другое место',
+      d: 'Тяга любит привычные углы: стол, диван, кухню. Лучше в другую комнату, но и другой стул сойдёт.',
+      cats: any, why: ['bored', 'just'], when: 'any', kind: 'do', sec: 0 },
+    { id: 'one-drawer', t: 'Разбери один ящик',
+      d: 'Там наверняка лежит провод неизвестно от чего. Пять минут, и его судьба решена.',
+      cats: any, why: ['bored', 'stress'], when: 'day', kind: 'do', sec: 300 },
+    { id: 'worry-list', t: 'Выпиши на бумагу, что давит',
+      d: 'Списком, без красоты. Рядом с каждым пунктом пометь: сегодня, завтра или вообще не моё.',
+      cats: any, why: ['stress', 'sleepy'], when: 'any', kind: 'do', sec: 180 },
+    { id: 'my-why', t: 'Напомни себе, зачем это всё',
+      d: 'Одной фразой, можно шёпотом. «Хочу нормально спать» годится, великих целей не требуется.',
+      cats: any, why: ['just', 'company', 'party'], when: 'any', kind: 'think', sec: 0 },
+    { id: 'one-word', t: 'Напиши другу одно слово: «тянет»',
+      d: 'Объяснять не обязательно. Договоритесь, что в ответ всегда приходит самый глупый мем.',
+      cats: any, why: ['bored', 'stress', 'just'], when: 'day', kind: 'talk', sec: 0 },
+    { id: 'no-thanks', t: 'Заготовь одну фразу отказа',
+      d: 'Например, «Спасибо, я пас». С причиной начнут спорить, а тут спорить не о чем.',
+      cats: any, why: ['company', 'party'], when: 'any', kind: 'plan', sec: 0 },
+    { id: 'step-out', t: 'Отойди от компании на пять минут',
+      d: 'Пока никто не предлагает, отказываться не надо. Умойся, разомнись, погладь хозяйскую собаку.',
+      cats: any, why: ['company', 'party'], when: 'any', kind: 'do', sec: 300 },
+    { id: 'full-hands', t: 'Займи обе руки',
+      d: 'Предлагают чаще тем, кто стоит с пустыми руками. Возьми стакан воды, тарелку или чьего-нибудь ребёнка.',
+      cats: any, why: ['company', 'party'], when: 'any', kind: 'do', sec: 0 },
+    { id: 'other-joy', t: 'Выбери себе другую радость',
+      d: 'Праздник на одной привычке не держится. Что будет сегодня вместо неё: фильм, новый альбом, долгий душ?',
+      cats: any, why: ['party'], when: 'any', kind: 'plan', sec: 0 },
+    { id: 'lie-down', t: 'Ложись, даже если не спится',
+      d: 'Свет выключить, экран вниз. Приём заявок на сегодня окончен, тяге тоже пора.',
+      cats: any, why: ['sleepy', 'bored', 'stress', 'just'], when: 'night', kind: 'do', sec: 0 },
+    { id: 'nap', t: 'Подремли двадцать минут',
+      d: 'Поставь будильник и ляг, можно прямо в одежде. Усталость отлично притворяется тягой.',
+      cats: any, why: ['sleepy', 'stress'], when: 'day', kind: 'do', sec: 0 },
+    { id: 'real-food', t: 'Поешь нормальной еды',
+      d: 'На пустой желудок любая тяга громче. Горячее лучше всего, но и бутерброд считается.',
+      cats: any, why: ['hunger'], when: 'any', kind: 'do', sec: 0 },
+    { id: 'soup-test', t: 'Проверь, не голод ли это',
+      d: 'Представь тарелку супа или гречки. Если рука уже тянется к ложке, это голод: поешь, терпеть тут нечего.',
+      cats: any, why: ['hunger', 'bored', 'just'], when: 'any', kind: 'think', sec: 0 },
+    { id: 'last-meal', t: 'Вспомни, когда была нормальная еда',
+      d: 'Печенье на бегу не считается. Если давно, поешь сейчас: остальные решения подождут.',
+      cats: any, why: ['hunger', 'sleepy', 'stress'], when: 'any', kind: 'think', sec: 0 },
+    { id: 'quick-meal', t: 'Сделай еду за пять минут',
+      d: 'Яичница, тост с сыром, вчерашняя каша. Красиво не надо, надо сытно.',
+      cats: any, why: ['hunger'], when: 'any', kind: 'do', sec: 0 },
+    { id: 'pack-lunch', t: 'Собери еду на завтра',
+      d: 'Сначала поешь сейчас, потом сложи в рюкзак бутерброд и яблоко. Завтра голод застанет тебя с обедом.',
+      cats: any, why: ['hunger'], when: 'any', kind: 'plan', sec: 0 },
+    { id: 'eat-together', t: 'Позови кого-нибудь поесть',
+      d: 'Еда всё равно нужна, а вдвоём это ещё и разговор. Место выбирает самый голодный.',
+      cats: any, why: ['hunger', 'bored'], when: 'day', kind: 'talk', sec: 0 },
+
+    // Сладкое (и то, что подходит ещё к чему-то)
+    { id: 'teeth', t: 'Почисти зубы',
+      d: 'Две минуты заняты, а после мятной пасты даже любимая еда на вкус как аптека.',
+      cats: ['sweet', 'food'], why: ['just', 'bored', 'sleepy'], when: 'any', kind: 'do', sec: 120 },
+    { id: 'mandarin', t: 'Почисти мандарин',
+      d: 'Фрукт считается едой, а не срывом. И рукам работа: одни белые ниточки чего стоят.',
+      cats: ['sweet'], why: ['party', 'bored', 'just'], when: 'any', kind: 'do', sec: 0 },
+    { id: 'fifth-candy', t: 'Вспомни пятую конфету',
+      d: 'Тяга всегда рекламирует первую. Пятую, съеденную уже на автомате, в ролик не вставляют.',
+      cats: ['sweet'], why: ['just', 'bored', 'party'], when: 'any', kind: 'think', sec: 0 },
+    { id: 'top-shelf', t: 'Убери сладкое с глаз',
+      d: 'На верхнюю полку, в непрозрачную банку, за крупу. Идти за табуреткой хочется гораздо реже.',
+      cats: ['sweet'], why: ['just', 'bored', 'sleepy'], when: 'any', kind: 'do', sec: 0 },
+    { id: 'plate-first', t: 'Сначала поешь несладкого',
+      d: 'На сытый желудок разговор с конфетой идёт совсем иначе. Омлет или суп, и можно продолжать переговоры.',
+      cats: ['sweet'], why: ['hunger'], when: 'any', kind: 'do', sec: 0 },
+    { id: 'far-from-cake', t: 'Сядь подальше от торта',
+      d: 'Тянуться неудобно, просить неловко. А тарелку займи тем несладким, что правда любишь.',
+      cats: ['sweet'], why: ['party', 'company'], when: 'any', kind: 'do', sec: 0 },
+    { id: 'herbal-tea', t: 'Завари травяной чай',
+      d: 'Мята или ромашка, без сахара. Остывает минут десять, и торопить его бесполезно.',
+      cats: ['sweet', 'energy', 'alcohol'], why: ['stress', 'bored', 'just'], when: 'any', kind: 'do', sec: 0 },
+    { id: 'gum', t: 'Пожуй жвачку без сахара',
+      d: 'Рот занят, вкус есть, челюсть при деле. Когда надоест жевать, минут десять уже пройдёт.',
+      cats: ['sweet', 'smoke'], why: ['bored', 'stress', 'company', 'just'], when: 'day', kind: 'do', sec: 0 },
+    { id: 'tetris', t: 'Сыграй в тетрис три минуты',
+      d: 'В исследованиях он ослаблял тягу. Фигуры занимают глаза, и представлять вкус уже некогда.',
+      cats: ['sweet', 'smoke', 'energy', 'food', 'alcohol'], why: ['just', 'bored', 'stress'], when: 'any', kind: 'do', sec: 180 },
+
+    // Курение
+    { id: 'smokeless-break', t: 'Выйди на перерыв без сигареты',
+      d: 'Те же пять минут и тот же воздух, только с чаем. Перерыв был нужен, дым шёл в нагрузку.',
+      cats: ['smoke'], why: ['stress', 'bored', 'company', 'sleepy'], when: 'day', kind: 'do', sec: 300 },
+    { id: 'no-lighter', t: 'Убери зажигалку и пепельницу',
+      d: 'И пачку «на крайний случай» тоже. Без неё крайних случаев становится заметно меньше.',
+      cats: ['smoke'], why: ['just', 'stress', 'bored'], when: 'any', kind: 'do', sec: 0 },
+    { id: 'dont-offer', t: 'Попроси, чтобы не предлагали',
+      d: 'Один раз и прямо: «Я бросаю, мне не надо». Это легче, чем отказываться каждый вечер.',
+      cats: ['smoke', 'alcohol'], why: ['company', 'party'], when: 'any', kind: 'talk', sec: 0 },
+    { id: 'pocket-thing', t: 'Дай рукам другую работу',
+      d: 'Рука тянется сама, так пусть находит в кармане что-то другое. Годится монетка, кубик, скрепка.',
+      cats: ['smoke', 'phone'], why: ['bored', 'stress', 'company'], when: 'any', kind: 'do', sec: 0 },
+
+    // Энергетики и кофе
+    { id: 'mineral-water', t: 'Открой холодную минералку',
+      d: 'Половина удовольствия и так в щелчке и пузырьках. А спать минералка не мешает.',
+      cats: ['energy'], why: ['just', 'bored', 'company'], when: 'any', kind: 'do', sec: 0 },
+    { id: 'early-alarm', t: 'Поставь будильник на час раньше',
+      d: 'И ложись. Час утром на свежую голову обычно полезнее, чем час ночью на банке.',
+      cats: ['energy'], why: ['sleepy', 'stress'], when: 'night', kind: 'plan', sec: 0 },
+    { id: 'ceiling', t: 'Прикинь, во сколько заснёшь',
+      d: 'Кофеин бодрит часами. Выпьешь вечером, и в три ночи будешь изучать потолок.',
+      cats: ['energy'], why: ['sleepy', 'just'], when: 'any', kind: 'think', sec: 0 },
+
+    // Телефон и соцсети
+    { id: 'what-for', t: 'Назови, зачем берёшь телефон',
+      d: 'Вслух, например: «Ответить Саше». Если цели не нашлось, это телефон взял тебя.',
+      cats: ['phone'], why: ['bored', 'just'], when: 'any', kind: 'think', sec: 0 },
+    { id: 'gray-screen', t: 'Сделай экран чёрно-белым',
+      d: 'На iPhone ищи в «Универсальном доступе», где дисплей. Серая лента надоедает быстрее цветной.',
+      cats: ['phone'], why: ['bored', 'sleepy', 'just'], when: 'any', kind: 'plan', sec: 0 },
+    { id: 'far-charger', t: 'Отнеси телефон на зарядку',
+      d: 'На полку в другом конце комнаты. Будильник оттуда слышно, а ленту не видно.',
+      cats: ['phone'], why: ['sleepy', 'bored', 'just'], when: 'night', kind: 'do', sec: 0 },
+    { id: 'face-down', t: 'Положи телефон экраном вниз',
+      d: 'Таймер досчитает и без тебя. Лента бесконечная, так что конец ты точно не пропустишь.',
+      cats: ['phone'], why: ['bored', 'stress', 'company', 'just'], when: 'any', kind: 'do', sec: 0 },
+    { id: 'log-out', t: 'Выйди из аккаунта',
+      d: 'Вводить пароль ради «на минутку» лень. Редкий случай, когда лень работает на тебя.',
+      cats: ['phone', 'game'], why: ['bored', 'stress', 'just'], when: 'any', kind: 'do', sec: 0 },
+
+    // Фастфуд
+    { id: 'own-fridge', t: 'Загляни в свой холодильник',
+      d: 'Горячий бутерброд быстрее любого курьера. Хлеб, сыр и яйцо там, скорее всего, найдутся.',
+      cats: ['food'], why: ['hunger', 'sleepy', 'just'], when: 'any', kind: 'do', sec: 0 },
+    { id: 'no-saved-card', t: 'Отвяжи карту от доставки',
+      d: 'Пока найдёшь её и введёшь все цифры, успеешь передумать. Или сварить макароны.',
+      cats: ['food'], why: ['bored', 'stress', 'just'], when: 'any', kind: 'plan', sec: 0 },
+    { id: 'home-burger', t: 'Собери бургер дома',
+      d: 'Булка, котлета, сыр, огурец. Соуса сколько хочется, очереди никакой.',
+      cats: ['food'], why: ['hunger', 'party', 'bored', 'just'], when: 'day', kind: 'do', sec: 0 },
+
+    // Игры
+    { id: 'real-quest', t: 'Возьми квест на десять минут',
+      d: 'Найти второй носок, помыть кружку, вытереть стол. Опыт настоящий, сохраняться не надо.',
+      cats: ['game'], why: ['bored', 'stress', 'just'], when: 'any', kind: 'do', sec: 0 },
+    { id: 'power-off', t: 'Выключи компьютер совсем',
+      d: 'И приставку тоже. Включаться обратно они будут минуту, а за минуту можно передумать.',
+      cats: ['game'], why: ['bored', 'sleepy', 'just'], when: 'any', kind: 'do', sec: 0 },
+    { id: 'friends-offline', t: 'Позови друзей не в игру',
+      d: 'Часто тянет к своим, а игра просто служит местом встречи. Гулять, есть и болтать можно и без неё.',
+      cats: ['game'], why: ['company', 'party', 'bored'], when: 'day', kind: 'talk', sec: 0 },
+    { id: 'one-more', t: 'Вспомни, чем кончается «ещё одна»',
+      d: 'Правильно, ещё одной. Серверы завтра будут на месте, а эта ночь уже заканчивается.',
+      cats: ['game'], why: ['sleepy', 'just'], when: 'night', kind: 'think', sec: 0 },
+
+    // Алкоголь
+    // НЕ СВЕРЕНО: страница источника дважды не открылась (см. SOURCES.md). Сверить до публикации.
+    { id: 'alco-doctor', t: 'Не бросай резко в одиночку',
+      d: 'Если пьёшь помногу каждый день, сначала поговори с врачом. Резко бросать в таком случае бывает опасно.',
+      cats: ['alcohol'], why: [], when: 'any', kind: 'talk', sec: 0 },
+    { id: 'own-glass', t: 'Держи в руке свой стакан',
+      d: 'Морс, вода с лимоном, что угодно без градуса. Полный стакан доливать некуда.',
+      cats: ['alcohol'], why: ['company', 'party'], when: 'any', kind: 'do', sec: 0 },
+    { id: 'no-bottle', t: 'Убери бутылку из дома',
+      d: 'Вылей или отдай. До шкафа два шага, а в магазин ещё надо одеться и выйти.',
+      cats: ['alcohol'], why: ['just', 'stress', 'bored'], when: 'any', kind: 'do', sec: 0 },
+  ];
+
+  // Только то, что нашлось в источнике. Для energy, phone и game подтверждения нет, поэтому и факта нет.
+  const facts = {
+    sweet: {
+      text: 'Если сейчас тянет сильнее, чем минуту назад, это не провал: так бывает перед спадом, и он приходит даже без конфеты.',
+      src: 'Dealing with food cravings (Cambridge University Hospitals NHS), https://www.cuh.nhs.uk/patient-information/dealing-with-food-cravings/' },
+    food: {
+      text: 'Труднее всего на гребне волны: дальше тяга к фастфуду идёт вниз, даже если ничего не заказать.',
+      src: 'Dealing with food cravings (Cambridge University Hospitals NHS), https://www.cuh.nhs.uk/patient-information/dealing-with-food-cravings/' },
+    smoke: {
+      text: 'Счёт идёт на минуты: в клинике Мэйо советуют завести будильник на 10 минут и отвлечься, пока тяга к сигарете не ослабнет.',
+      src: 'Quitting smoking: 10 ways to resist tobacco cravings (Mayo Clinic), https://www.mayoclinic.org/diseases-conditions/nicotine-dependence/in-depth/nicotine-craving/art-20045454' },
+    alcohol: {
+      text: 'За вечер таких волн может быть не одна, но каждую нужно переждать всего несколько минут.',
+      src: 'Facts about Cravings (MIRECC / CoE, U.S. Department of Veterans Affairs), https://www.mirecc.va.gov/visn5/EBT/CBT-SUD/Facts_about_Cravings.asp' },
+  };
+
+  const after = [
+    { t: 'Рекорд никуда не делся',
+      d: 'Обнулился только текущий отсчёт. Дни, которые были до него, по-прежнему твои.' },
+    { t: 'Остановиться можно и посередине',
+      d: 'Начатую пачку не обязательно заканчивать, и вечер тоже ещё не пропал. Отложи и отойди.' },
+    { t: 'Запиши, что было за час до',
+      d: 'Место, люди, настроение, когда была еда. После пары таких записей обычно видно, где тонко.' },
+    { t: 'Отрабатывать ничего не надо',
+      d: 'Дальше обычный день: поесть вовремя, выпить воды, лечь спать. Наказание тут ничему не учит.' },
+    { t: 'Поправь одну мелочь',
+      d: 'Убери остатки, удали приложение, выбери другую дорогу. Одной перемены на сегодня хватит.' },
+    { t: 'Поговори с собой как с другом',
+      d: 'Другу после срыва лекций не читают. Его спрашивают, что случилось и чем помочь.' },
+    { t: 'Новый отсчёт уже идёт',
+      d: 'Понедельника он не ждёт, утра тоже. Первая минута, кстати, почти прошла.' },
+    { t: 'Если сейчас ночь, ложись',
+      d: 'В темноте всё выглядит хуже, чем есть. Разобраться можно утром, с чаем и на свежую голову.' },
+  ];
+
+  const won = [
+    'Волна прошла, ты на месте.',
+    'Отпустило. Запомни, что помогло: пригодится.',
+    'Хотелось сильно, а решение всё равно твоё.',
+    'Тяга закончилась раньше, чем терпение.',
+    'Вот и всё. А казалось, что это надолго.',
+    'Эти минуты уже в твоём отсчёте.',
+    'Этого никто не видел, но оно было.',
+    'Можно выдохнуть. Следующую волну узнаешь в лицо.',
+  ];
+
+  return { cats, why, tips, facts, after, won };
+})();
+</script>
+<script>
+// Habit tracker logic: days, streaks, statistics. No DOM and no clock in here:
+// `now` (ms) and `end` (the hour when a new day begins, 0 to 5) always come from the caller.
+// Documents can be old or damaged: nothing here throws because of them. How to use it: API.md.
+const Core = (() => {
+  const DAY = 864e5;
+  const WEEK = [0, 1, 2, 3, 4, 5, 6]; // Monday first
+
+  /* Saved values: any type may turn up where another one belongs */
+
+  const map = x => (x && typeof x === 'object' ? x : {});
+  const text = x => (typeof x === 'string' || typeof x === 'number' ? String(x).trim() : '');
+  const num = x => {
+    const n = Number(typeof x === 'string' ? x.replace(',', '.') : typeof x === 'object' ? 0 : x);
+    return Number.isFinite(n) ? n : 0;
+  };
+  const time = x => (num(x) > 0 && num(x) <= 100 * 366 * DAY ? num(x) : 0); // 1970 to 2070, otherwise 0
+
+  /* Days: 'YYYY-MM-DD' in local time. Counting goes from noon to noon, which no clock change moves to another day */
+
+  const two = n => String(n).padStart(2, '0');
+  const key = date => `${date.getFullYear()}-${two(date.getMonth() + 1)}-${two(date.getDate())}`;
+  const dateAt = (k, hour, plus = 0) => {
+    const [y, m, d] = String(k).split('-').map(Number);
+    return new Date(y, m - 1, d + plus, hour);
+  };
+  const parse = k => dateAt(k, 0);
+  const add = (k, n) => key(dateAt(k, 12, n));
+  const wd = k => (dateAt(k, 12).getDay() + 6) % 7;
+  const monday = k => add(k, -wd(k));
+  const between = (a, b) => Math.round((dateAt(b, 12) - dateAt(a, 12)) / DAY);
+  const isDay = k => /^20\d\d-\d\d-\d\d$/.test(k) && add(k, 0) === k;
+  const dayOf = (ms, end) => {
+    const date = new Date(ms), k = key(date);
+    return date.getHours() < end ? add(k, -1) : k;
+  };
+
+  /* Words */
+
+  const plural = (n, [one, few, many]) => {
+    const x = Math.floor(Math.abs(num(n))), last = x % 10, teen = x % 100 > 10 && x % 100 < 15;
+    return teen || last === 0 || last > 4 ? many : last === 1 ? one : few;
+  };
+  const days = n => `${Math.floor(num(n))} ${plural(n, ['день', 'дня', 'дней'])}`;
+  const span = ms => {
+    const m = Math.floor(num(ms) / 6e4), h = Math.floor(m / 60), d = Math.floor(h / 24);
+    if (m < 1) return 'меньше минуты';
+    const parts = d ? [[d, 'д'], [h % 24, 'ч']] : [[h, 'ч'], [m % 60, 'мин']];
+    return parts.filter(([n]) => n).map(([n, unit]) => `${n} ${unit}`).join(' ');
+  };
+
+  /* Milestones, in days; after the last one, every whole year */
+
+  const marks = Object.freeze([1, 3, 7, 14, 30, 60, 90, 180, 365]);
+  const nextMark = n => marks.find(m => m > num(n)) ?? (Math.floor(num(n) / 365) + 1) * 365;
+  const lastMark = n => (n < 365 ? marks.findLast(m => m <= n) ?? 0 : Math.floor(n / 365) * 365);
+
+  /* Habits to quit */
+
+  const startOf = (h, now) => Math.min(time(h.start) || time(h.made) || now, now);
+  // Slips that count, oldest first. One from a clock that runs ahead of this one counts as made now.
+  const slipsOf = (h, now) => Object.entries(map(h.slips))
+    .map(([id, s]) => [id, { t: Math.min(time(map(s).t), now), why: text(map(s).why), note: text(map(s).note) }])
+    .filter(([, s]) => s.t && s.t >= startOf(h, now))
+    .sort(([, a], [, b]) => a.t - b.t);
+  const urgesOf = h => Object.values(map(h.urges)).filter(u => u && typeof u === 'object');
+
+  const quit = (h, now, end) => {
+    h = map(h);
+    const slips = slipsOf(h, now), starts = [startOf(h, now), ...slips.map(([, s]) => s.t)];
+    const tries = starts.map((from, i) => {
+      const to = starts[i + 1] ?? now;
+      return { from, to, len: to - from, now: i === slips.length };
+    });
+    const cur = tries.at(-1).len, best = Math.max(...tries.map(t => t.len));
+    const total = between(dayOf(starts[0], end), dayOf(now, end)) + 1;
+    const clean = total - new Set(slips.map(([, s]) => dayOf(s.t, end))).size;
+    const next = nextMark(cur / DAY), prev = lastMark(cur / DAY);
+    return {
+      cur, best, bestNow: cur === best, tries, slips, clean, total, urges: urgesOf(h).length,
+      next: { days: next, left: next * DAY - cur, pct: (cur / DAY - prev) / (next - prev) * 100, prev },
+      saved: Math.round(Math.max(0, num(h.price)) * clean * 100) / 100,
+    };
+  };
+
+  /* Habits to do */
+
+  // What is asked for: on which weekdays, how many times a week, how much a day.
+  const plan = h => {
+    const chosen = WEEK.filter(d => Array.isArray(h.days) && h.days.map(String).includes(String(d)));
+    const freq = h.freq === 'week' || (h.freq === 'days' && chosen.length) ? h.freq : 'day';
+    const on = freq === 'days' ? chosen : WEEK;
+    const per = freq === 'week' ? Math.min(7, Math.max(1, Math.round(num(h.per) || 3))) : on.length;
+    return { freq, days: on, per, target: num(h.target) > 0 ? num(h.target) : 1 };
+  };
+
+  // Answers about single days and weeks of one habit.
+  const read = (h, now, end) => {
+    h = map(h);
+    const log = map(h.log), today = dayOf(now, end), present = plan(h);
+    // An edited habit remembers its earlier plans in h.past: {'2026-12-20': the plan it had when that day began}.
+    // Today and this week follow the present plan. A finished day or week is judged by the plan it began with
+    // or by the present one, whichever asks for less: a raised goal cannot break a streak that was already earned.
+    const past = Object.keys(map(h.past)).sort().map(day => [day, plan({ ...h, ...h.past[day] })]);
+    const planOn = k => past.find(([day]) => k <= day)?.[1] ?? present;
+    const skip = k => log[k] === 's';
+    const value = k => (skip(k) ? 0 : Math.max(0, num(log[k])));
+    const goal = k => (k < today ? Math.min(planOn(k).target, present.target) : present.target);
+    const done = k => value(k) >= goal(k);
+    const planned = k => present.days.includes(wd(k)) && (k >= today || planOn(k).days.includes(wd(k)));
+    const week = m => {
+      const all = WEEK.map(i => add(m, i)), lived = all.filter(k => k <= today), over = all[6] < today;
+      return {
+        n: lived.filter(done).length,
+        skips: lived.filter(skip).length,
+        per: over ? Math.min(planOn(m).per, present.per) : present.per,
+      };
+    };
+    // The first day: the day it was made, or an earlier one that he filled in later.
+    const known = [dayOf(time(h.made) || now, end), ...Object.keys(log).filter(k => skip(k) || value(k))];
+    const since = known.reduce((a, k) => (k < a && isDay(k) ? k : a), today);
+    return { today, since, weekly: present.freq === 'week', skip, value, goal, done, planned, week };
+  };
+
+  const doing = (h, now, end) => {
+    const { today, since, weekly, skip, value, goal, done, planned, week } = read(h, now, end);
+    const byWeekday = WEEK.map(() => [0, 0]), monthAgo = add(today, -29), thisWeek = week(monday(today));
+    let run = 0, best = 0, total = 0, asked = 0, kept = 0;
+    for (let k = since; k <= today; k = add(k, 1)) {
+      const ok = done(k), counts = planned(k) && !skip(k) && (ok || k < today); // today is not missed until it is over
+      if (ok) total++;
+      if (counts) {
+        byWeekday[wd(k)][1]++;
+        if (ok) byWeekday[wd(k)][0]++;
+        if (k >= monthAgo) asked++;
+        if (k >= monthAgo && ok) kept++;
+      }
+      if (weekly) continue;
+      if (ok) run++;
+      else if (counts) run = 0;
+      best = Math.max(best, run);
+    }
+    if (weekly) for (let m = monday(since); m <= today; m = add(m, 7)) {
+      const { n, skips, per } = week(m);
+      if (n >= per) run++;
+      else if (n + skips < per && m < monday(today)) run = 0;
+      best = Math.max(best, run);
+    }
+    // A week is at risk when every day left in it is needed, today included.
+    const needed = weekly ? thisWeek.per - thisWeek.n - thisWeek.skips === 7 - wd(today) : planned(today);
+    return {
+      run, best, total, byWeekday, since, days: between(since, today) + 1, unit: weekly ? 'week' : 'day',
+      pct30: weekly || !asked ? null : Math.round(kept / asked * 100),
+      week: { n: thisWeek.n, per: thisWeek.per, met: thisWeek.n >= thisWeek.per },
+      today: { val: value(today), goal: goal(today), done: done(today), skip: skip(today), planned: planned(today) },
+      atRisk: run > 0 && needed && !done(today) && !skip(today),
+    };
+  };
+
+  // Does this habit count in today's list, done or not? No on a rest day, on a skipped day,
+  // and when the week's goal was reached on other days.
+  const due = (h, now, end) => {
+    if (map(h).kind === 'quit' || map(h).arch) return false;
+    const { today, weekly, skip, done, planned, week } = read(h, now, end), { n, per } = week(monday(today));
+    return planned(today) && !skip(today) && (!weekly || done(today) || n < per);
+  };
+
+  // What to save when a habit is edited: the changes, plus the old plan for the days lived with it.
+  const edit = (h, changes, now, end) => {
+    const { today, since } = read(h, now, end), before = plan(map(h)), after = plan({ ...h, ...changes });
+    const same = JSON.stringify(before) === JSON.stringify(after);
+    if (map(h).kind === 'quit' || same || since === today || map(map(h).past)[today]) return changes;
+    return { ...changes, past: { [today]: before } };
+  };
+
+  /* Both kinds */
+
+  const cell = (h, k, now, end) => {
+    if (map(h).kind === 'quit') {
+      if (k < dayOf(startOf(h, now), end) || k > dayOf(now, end)) return 'none';
+      return slipsOf(h, now).some(([, s]) => dayOf(s.t, end) === k) ? 'bad' : 'on';
+    }
+    const { today, since, skip, value, done, planned } = read(h, now, end);
+    if (k < since || k > today) return 'none';
+    if (skip(k)) return 'skip';
+    return done(k) ? 'on' : value(k) ? 'part' : planned(k) ? '' : 'off';
+  };
+
+  // [name, how many times] pairs, the most frequent first.
+  const tally = names => {
+    const count = new Map();
+    for (const name of names) if (name) count.set(name, (count.get(name) || 0) + 1);
+    return [...count].sort(([a, n], [b, m]) => m - n || (a < b ? -1 : 1));
+  };
+
+  const cravings = (habits, now) => {
+    const all = Object.values(map(habits)).map(map), urges = all.flatMap(urgesOf);
+    const slips = all.flatMap(h => slipsOf(h, now)).map(([, s]) => s);
+    const seconds = urges.filter(u => u.s != null).map(u => Math.max(0, num(u.s)));
+    const byHour = [0, 0, 0, 0];
+    for (const u of urges) if (time(u.t)) byHour[Math.floor(new Date(time(u.t)).getHours() / 6)]++;
+    return {
+      count: urges.length,
+      avg: seconds.length ? Math.round(seconds.reduce((a, b) => a + b) / seconds.length) : 0,
+      byWhy: tally([...urges, ...slips].map(x => text(x.why))),
+      byHour,
+      helped: tally(urges.flatMap(u => [...new Set([u.how].flat().map(text))])),
+    };
+  };
+
+  return {
+    key, parse, add, wd, monday, dayOf, plural, days, span, marks, nextMark,
+    quit, doing, due, cell, edit, cravings,
+  };
+})();
+
+// Keeps the habits on screen and in the storage in step. How to use it: API.md.
+//   use              window.claude?.use
+//   local            localStorage or null, used when there is no cloud storage
+//   onChange(state)  there is something new to show
+//   onError(text)    a message for the user, in Russian
+function makeStore({ use, local, onChange, onError }) {
+  const KEY = 'habits-v1';
+  const GONE = ['revoked', 'not_granted', 'capability_disabled', 'capability_removed']; // access is lost for good
+  const state = { status: 'loading', late: false, habits: {}, settings: { end: 0, own: {} } };
+
+  // On screen = the saved document + the changes that are not saved yet.
+  const saved = {}; // documents as the storage last had them
+  const seen = {};  // newer copies that came while a change was on its way: it may be in them already and may still fail
+  const queue = {}; // {<id>: [{type: 'set' | 'update' | 'merge' | 'delete', data, sent}]}, oldest first, only the first is on its way
+  let col;          // the user's collection: undefined while we look for it, null when there is none
+
+  const isMap = x => !!x && typeof x === 'object' && !Array.isArray(x);
+  const clone = x => JSON.parse(JSON.stringify(x));
+  const freeze = x => {
+    if (x && typeof x === 'object' && !Object.isFrozen(x)) Object.values(Object.freeze(x)).forEach(freeze);
+    return x;
+  };
+  const same = (a, b) => a === b || (!!a && !!b && typeof a === 'object' && typeof b === 'object'
+    && Object.keys({ ...a, ...b }).every(k => same(a[k], b[k])));
+  // The storage's own way to update: objects are merged, everything else is replaced.
+  const merge = (a, b) => {
+    if (!isMap(b)) return b;
+    const out = isMap(a) ? { ...a } : {};
+    for (const k of Object.keys(b)) out[k] = merge(out[k], b[k]);
+    return out;
+  };
+  // An error in the page's code must not stop the saving; it still reaches the console.
+  const tell = (fn, x) => { try { fn?.(x); } catch (e) { setTimeout(() => { throw e; }); } };
+
+  /* What to show */
+
+  const base = id => (id in seen ? seen[id] : saved[id]);
+  const put = (id, doc) => { if (doc) saved[id] = doc; else delete saved[id]; };
+  const apply = (doc, { type, data }) => {
+    if (type === 'set') return data;
+    if (type === 'merge' || (type === 'update' && doc)) return merge(doc, data);
+    return undefined; // deleted, or a change to a habit that is gone
+  };
+  const view = id => (queue[id] || []).reduce((doc, change) => apply(doc, change), base(id));
+  const shows = (doc, change) => (doc ? same(apply(doc, change), doc) : change.type === 'delete');
+
+  const refresh = (news = {}) => {
+    const next = { ...state, ...news, habits: {} };
+    for (const id of new Set([saved, seen, queue].flatMap(Object.keys))) {
+      const doc = view(id);
+      if (id !== 'settings' && isMap(doc)) next.habits[id] = same(doc, state.habits[id]) ? state.habits[id] : doc;
+    }
+    const s = isMap(view('settings')) ? view('settings') : {};
+    const end = Math.min(5, Math.max(0, Math.trunc(Number(s.end)) || 0));
+    next.settings = { ...s, end, own: isMap(s.own) ? s.own : {} };
+    if (same(next, state)) return;
+    freeze(next.habits);
+    freeze(next.settings);
+    Object.assign(state, next);
+    tell(onChange, state);
+  };
+
+  /* Saving */
+
+  // Two waiting changes travel as one, unless the second fills a field that the first has cleared.
+  const joins = (a, b) => Object.keys(b).every(k => !(k in a) || !isMap(b[k]) || (isMap(a[k]) && joins(a[k], b[k])));
+
+  const push = (id, type, data) => {
+    const whole = type === 'set' || type === 'delete'; // makes the changes that still wait pointless
+    const q = (queue[id] || []).filter(change => change.sent || !whole), last = q.at(-1);
+    if (!whole && last?.data && !last.sent && joins(last.data, data)) last.data = merge(last.data, data);
+    else q.push({ type, data, sent: false });
+    queue[id] = q;
+    if (col === null) keep();
+    else pump(id);
+    refresh();
+  };
+
+  const pump = async id => {
+    const change = queue[id]?.[0];
+    if (!col || !change || change.sent) return;
+    change.sent = true;
+    let error = null;
+    try { await send(id, change); } catch (e) { error = e || {}; }
+    const rest = queue[id].slice(1);
+    if (!error) put(id, apply(base(id), change));
+    else {
+      // The newest copy is what is saved now, unless the failed change is still in it.
+      if (id in seen && !shows(seen[id], change)) put(id, seen[id]);
+      // A habit that was not created, or is gone, cannot take the changes that wait for it.
+      if (change.type === 'set' || error.code === 'invalid_argument') while (rest[0]?.type === 'update') rest.shift();
+    }
+    delete seen[id];
+    if (rest.length) queue[id] = rest;
+    else delete queue[id];
+    refresh();
+    if (error) tell(onError, explain(change.type, error.code));
+    pump(id);
+  };
+
+  const send = async (id, change) => {
+    try { await write(id, change); } catch (e) {
+      if (e?.code !== 'unavailable') throw e;
+      await new Promise(go => setTimeout(go, 600 + Math.random() * 600));
+      await write(id, change);
+    }
+  };
+
+  const write = async (id, { type, data }) => {
+    const doc = col.doc(id);
+    if (type === 'delete') return doc.delete();
+    if (type === 'set') return doc.set(data);
+    try { await doc.update(data); } catch (e) {
+      if (type === 'update' || e?.code !== 'invalid_argument') throw e;
+      await doc.set(merge(base(id), data)); // the settings are saved for the first time
+    }
+  };
+
+  const explain = (type, code) => {
+    const what = type === 'delete' ? 'Не удалилось' : 'Не сохранилось';
+    if (type === 'update' && code === 'invalid_argument') return `${what}: этой привычки уже нет, её удалили на другом устройстве.`;
+    if (code === 'invalid_argument') return `${what}: хранилище не приняло запись.`;
+    if (code === 'quota_exceeded') return `${what}: место закончилось. Удали что-нибудь из архива.`;
+    if (code === 'resource_exhausted') return `${what}: слишком много изменений подряд. Подожди минуту и попробуй ещё раз.`;
+    if (GONE.includes(code)) return `${what}: связь с хранилищем потеряна. Открой страницу заново.`;
+    return `${what}. Проверь интернет и попробуй ещё раз.`;
+  };
+
+  /* Cloud */
+
+  let sure = false; // the storage has confirmed what we show at least once
+  let timer = null, pause = 3000;
+  const expect = on => { // ten seconds without a confirmed snapshot: `late`
+    if (on) timer ??= setTimeout(() => refresh({ late: true }), 10000);
+    else { clearTimeout(timer); timer = null; }
+  };
+
+  const take = snap => {
+    const { fromCache } = snap.metadata;
+    const docs = Object.fromEntries(snap.docs.map(d => [d.id, d.data()]));
+    expect(fromCache);
+    if (fromCache) {
+      // May be old, incomplete or empty: good enough to start with, no reason to take anything off the screen.
+      if (!sure) for (const id of Object.keys(docs)) if (!queue[id]) saved[id] = docs[id];
+      const known = Object.keys(saved).some(id => id !== 'settings');
+      return refresh(state.status === 'loading' && known ? { status: 'cloud' } : {});
+    }
+    sure = true;
+    pause = 3000;
+    for (const id of new Set([saved, docs].flatMap(Object.keys))) {
+      if (queue[id]) seen[id] = docs[id];
+      else put(id, docs[id]);
+    }
+    refresh({ status: 'cloud', late: false });
+  };
+
+  const listen = () => {
+    col.onSnapshot(take, error => {
+      expect(false);
+      refresh({ status: 'lost', late: false });
+      if (GONE.includes(error?.code)) return;
+      setTimeout(listen, pause); // the old subscription is dead, only a new one can help
+      pause = Math.min(pause * 2, 60000);
+    });
+  };
+
+  /* This browser only, in version 1's shape: {hs: {<id>: habit}, end} plus own */
+
+  let warned = false;
+  const keep = () => {
+    for (const id of Object.keys(queue)) { put(id, view(id)); delete queue[id]; }
+    const { settings = {}, ...hs } = saved;
+    try { local.setItem(KEY, JSON.stringify({ hs, end: settings.end || 0, own: settings.own || {} })); } catch {
+      if (!warned) tell(onError, 'Браузер не даёт сохранять данные. Всё, что отметишь, пропадёт, когда закроешь страницу.');
+      warned = true;
+    }
+  };
+
+  const goLocal = () => {
+    try {
+      const { hs, end, own } = JSON.parse(local.getItem(KEY));
+      Object.assign(saved, hs, { settings: { end, own } });
+    } catch { /* nothing is saved here yet, or the browser does not let us in */ }
+    if (Object.keys(queue).length) keep(); // what he added while we were looking for the cloud
+    expect(false);
+    refresh({ status: 'local', late: false });
+  };
+
+  /* For the page */
+
+  const run = async () => {
+    expect(true);
+    const userId = async () => (await use('user'))?.id();
+    try {
+      const [db, uid] = await Promise.all([use('db'), userId()]);
+      col = db && uid ? db.collection('data/users/' + uid) : null;
+    } catch { col = null; }
+    if (!col) return goLocal();
+    listen();
+    Object.keys(queue).forEach(pump);
+  };
+  let started;
+  const start = () => (started ??= run());
+
+  const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+  const create = habit => {
+    const id = newId(), orders = Object.values(state.habits).map(h => Number(h.order) || 0);
+    push(id, 'set', clone({ made: Date.now(), order: Math.max(0, ...orders) + 1, log: {}, slips: {}, urges: {}, ...habit }));
+    return id;
+  };
+  const patch = (id, delta) => {
+    const habit = state.habits[id], data = clone(delta);
+    if (!habit) tell(onError, 'Этой привычки уже нет, изменение не сохранилось.');
+    else if (!same(merge(habit, data), habit)) push(id, 'update', data);
+    return !!habit;
+  };
+  const remove = id => {
+    const habit = state.habits[id];
+    if (!habit) return null;
+    push(id, 'delete');
+    return clone(habit);
+  };
+  // Nothing to do if the habit is there: its deletion has failed, and it may have newer marks than the copy.
+  const restore = (id, habit) => { if (habit && !state.habits[id]) push(id, 'set', clone(habit)); };
+  const setSettings = delta => push('settings', 'merge', clone(delta));
+
+  return { state, start, newId, create, patch, remove, restore, setSettings };
+}
+</script>
+<script>
+/* ---------- Жидкое стекло ----------
+   Фон страницы задан формулой wall(p). Поэтому стекло не размывает готовую картинку, а честно считает,
+   какая точка фона видна там, куда отклонился луч. Обычный CSS на айфоне так не умеет: фильтры
+   со смещением в backdrop-filter Safari не рисует. Без WebGL2 остаётся запасной вид из CSS. */
+const Glass=(()=>{
+const root=document.documentElement,one=(s,r=document)=>r.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)'),sysDark=matchMedia('(prefers-color-scheme:dark)');
+const dark=()=>root.dataset.theme?root.dataset.theme=='dark':sysDark.matches,clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+
+const WALL=`
+uniform vec2 R;uniform float T,D,M;
+float fold(float s,float w){float f=fract(s);return pow(f,mix(4.6,2.,w))*(1.-smoothstep(1.-mix(.010,.24,w),1.,f));}
+/* складки тёмного шёлка; w смягчает их так, будто за матовым стеклом */
+vec3 wall(vec2 p,float w){
+  vec2 u=(p-R*vec2(.5,.40))/max(R.y,640.);
+  float a=-.60+.035*sin(T*.21);u=mat2(cos(a),-sin(a),sin(a),cos(a))*u;
+  u.x+=.155*sin(u.y*2.7+T*.33)+.036*sin(u.y*6.7-T*.41+u.x*3.);
+  u.y+=.060*sin(u.x*3.1-T*.27);
+  float s=u.x*1.55+.53,l=fold(s,w),m=fold(s*2.15+.36+.24*sin(u.y*2.1+T*.19),min(1.,w+.12)),k=fold(-s*1.3+.20+.10*sin(u.y*3.-T*.23),min(1.,w+.35));
+  float v=l*(.66+.34*sin(u.y*3.4+1.2+T*.23))+m*.26*(.55+.45*sin(u.y*2.2+2.))+k*.10;v*=(1.-.26*v)*M;                                               /* M: на экранах с текстом складки тише */
+  vec3 night=mix(vec3(.44,.47,.53),vec3(.56,.56,.58),clamp(u.y+.5,0.,1.))*v;
+  vec3 day=vec3(.925,.932,.942)-vec3(.300,.285,.262)*v;
+  return mix(day,night,D);
+}`;
+const VERT=`#version 300 es
+in vec2 a;uniform vec4 q;uniform vec2 V;out vec2 P;
+void main(){P=q.xy+a*q.zw;vec2 c=P/V*2.-1.;gl_Position=vec4(c.x,-c.y,0.,1.);}`;
+const HEAD=`#version 300 es
+precision highp float;precision highp int;precision highp sampler2DArray;precision highp sampler2D;in vec2 P;out vec4 O;`;
+const SKY=HEAD+WALL+`void main(){vec3 c=wall(P,0.);c+=(fract(sin(dot(P,vec2(12.9898,78.233)))*43758.5453)-.5)/200.;O=vec4(c,1.);}`;
+
+/* Одно стекло: до четырёх прямоугольников, которые слипаются как капли, или цифра (карта расстояний до края) */
+const BODY=(num,scene)=>HEAD+(num?'\n#define NUM\n':'\n')+WALL+`
+uniform vec2 S,L;uniform vec4 q;uniform float A,PX,W,CL,SH,LV,LA,TT;uniform vec3 H;
+#ifdef NUM
+uniform sampler2DArray F;uniform vec4 U;uniform vec3 K;uniform float X,E;
+float sd(vec2 p){vec2 t=(p-U.xy)/U.zw;return mix(texture(F,vec3(t,K.x)).r,texture(F,vec3(t,K.y)).r,K.z)*E+X;}
+#else
+uniform int N;uniform vec4 B[4],Z[4];uniform float FU;
+float rr(vec2 q,vec2 h,float r,float n){q=abs(q)-h+r;vec2 m=max(q,0.);return min(max(q.x,q.y),0.)+pow(pow(m.x,n)+pow(m.y,n),1./n)-r;}
+float sd(vec2 p){float d=1e4;for(int i=0;i<N;i++){float e=rr(p-B[i].xy,B[i].zw,Z[i].x,Z[i].y);if(i==0)d=e;else{float h=max(FU-abs(d-e),0.)/FU;d=min(d,e)-h*h*FU*.25;}}return -d;}
+float milk(vec2 p){float s=0.,m=0.;for(int i=0;i<N;i++){float w=exp(-clamp(rr(p-B[i].xy,B[i].zw,Z[i].x,Z[i].y),-60.,60.)/6.);s+=w;m+=w*Z[i].z;}return m/s;}
+#endif
+void main(){
+  float d=sd(P),e=1.3;
+  vec2 g=vec2(sd(P+vec2(e,0.))-sd(P-vec2(e,0.)),sd(P+vec2(0.,e))-sd(P-vec2(0.,e)))/(2.*e);
+  float gl=length(g);vec2 n=gl>1e-4?g/gl:vec2(0.);                    /* внутрь стекла */
+  float cov=smoothstep(-PX*.7,PX*.7,d);
+  /* SH: 1 только тень, 0 только стекло, 2 вместе. Сначала тени всех, потом стёкла: тень соседа не ложится сверху */
+  float sh=0.;
+  if(SH>.5){vec2 m=min(P-q.xy,q.xy+q.zw-P);float o=smoothstep(0.,16.,min(m.x,m.y));
+#ifdef NUM
+    sh=o*mix(.30,.60,D)*exp(-max(-sd(P-vec2(0.,W*.45)),0.)/(W*.9));
+#else
+    sh=o*mix(.115,.42,D)*exp(-max(-sd(P-vec2(0.,7.)),0.)/13.)*(1.-CL*.5);
+#endif
+    if(SH<1.5||cov<=0.){O=vec4(0.,0.,0.,sh*(1.-cov)*A);return;}
+  }
+  if(cov<=0.)discard;
+  float b=1.-clamp(d/W,0.,1.);                                        /* 1 у края, 0 на плоской части */
+  float pr=H.z*exp(-dot(P-H.xy,P-H.xy)/(2.*46.*46.));                 /* палец */
+  vec2 s=P+S;
+#ifdef NUM
+  vec2 off=n*(pow(b,1.7)*W*3.1+W*.35);float w=.05;
+#else
+  vec2 off=n*pow(b,2.3)*W*2.4-(P-H.xy)*.12*pr;float w=mix(.60,.10,b);
+#endif
+  vec3 c=vec3(wall(s+off*.88,w).r,wall(s+off,w).g,wall(s+off*1.12,w).b);
+  vec3 ink=mix(vec3(.055,.056,.060),vec3(.945,.950,.960),D);          /* «молоко»: белое ночью, чёрное днём */
+  float up=0.,lit=0.;
+#ifdef NUM
+  c=mix(c*mix(1.,1.5,D),ink,mix(.62,mix(.20,.34,clamp((U.y+U.w*.5-P.y)/U.w+.5,0.,1.)),D));
+  if(LV>=0.){                                                          /* внутри цифры налита жидкость: сколько прошло до следующей отметки */
+    float y1=U.y+U.w-28.*E,y0=U.y+28.*E,yy=mix(y1+3.,y0-4.,LV),ph=P.x*.034,wv=LA*(sin(ph+TT*9.)*7.+sin(ph*2.1-TT*7.)*4.),q=P.y-yy-wv;
+    float in1=smoothstep(-PX*.8,PX*.8,q),in2=smoothstep(-PX,PX,q+6.+LA*5.*sin(ph*1.6+TT*8.+2.));
+    vec3 mc=ink*mix(1.,.90,pow(b,2.5)*D)-(1.-D)*0.+vec3(.12)*(1.-D)*pow(b,3.);
+    c=mix(c,mix(c,ink,.34),in2);c=mix(c,mc*mix(.93,1.,exp(-max(q,0.)/60.)),in1*.97);up=in1;
+    c=mix(c,mix(vec3(0.),vec3(1.),D),in1*exp(-max(q,0.)/1.6)*.7);
+  }
+#else
+  c=mix(mix(c*.60+vec3(.40),c*.98+vec3(.052),D),vec3(D),0.);
+  float lum=dot(c,vec3(.3,.6,.1));c*=mix(1.,.36/max(lum,.36),D*.85);  /* чтобы белый текст читался и над светлой складкой */
+  float mk=milk(P);
+  if(LV>=0.){                                                          /* налито: уровень, волна, мениск */
+    float top=B[0].y+B[0].w,yy=top-LV*(B[0].w*2.+10.)+5.;
+    float ph=P.x*.050,wv=LA*(sin(ph+TT*11.)*6.+sin(ph*1.7-TT*8.)*3.5),q=P.y-yy-wv;
+    float in1=smoothstep(-PX*.8,PX*.8,q)*step(.0005,LV),q2=q+5.+LA*4.*sin(ph*1.3+TT*9.+2.),in2=smoothstep(-PX,PX,q2)*step(.0005,LV)*step(LV,.999);
+    c=mix(c,mix(c,ink,.30),in2);mk=mix(mk,.96,in1);
+    lit=in1*exp(-max(q,0.)/2.4)*.5*step(LV,.999);
+  }
+  vec3 mc=ink*(1.-.08*pow(b,2.)*D)+(1.-D)*vec3(.10)*pow(b,3.);
+  c=mix(c,mc,mk);up=mk;
+#endif
+  /* свет: яркая кромка сверху слева, отражение снизу справа */
+  float k=dot(-n,L),spec=pow(max(k,0.),2.)+.66*pow(max(-k,0.),2.4)+.09;
+  float hw=max(PX*1.25,.60),line=(1.-smoothstep(hw*.4,hw*1.6,abs(d-hw*.9)))*gl,glow=pow(b,3.4);
+#ifdef NUM
+  c+=(vec3(mix(.42,.95,D))*line*spec+vec3(1.)*glow*spec*mix(.16,.36,D))*(1.-up*.75);
+  c-=glow*(1.-min(spec*1.3,1.))*.07*D+up*D*(line*.10+glow*.05)*(1.-min(spec*1.6,1.));
+#else
+  c+=vec3(mix(.70,.62,D))*line*spec*(1.-up*D)+vec3(1.)*glow*spec*mix(.16,.11,D)*(1.-up*D);
+  c-=vec3(line*mix(.10,.0,D)*(1.-min(spec*2.,1.)));
+  c=mix(c,ink,lit*.6);
+#endif
+  c+=pr*vec3(mix(.10,.16,D))*(1.-up);
+#ifndef NUM
+  if(CL>.5){                                                           /* прозрачное: поверх размытой страницы, видна только кромка */
+    float al=clamp(pow(b,2.2)*.92+mix(.30,.10,D)+mk*.9,0.,1.);
+    O=vec4(c*al,al)*cov*A+vec4(0.,0.,0.,sh*(1.-cov)*A);return;
+  }
+  O=vec4(c,1.)*cov*A+vec4(0.,0.,0.,sh*(1.-cov)*A);
+#else
+  O=vec4(c,1.)*cov*A;
+#endif
+}`;
+
+/* Экран «Тяга»: жидкость поверх сцены. Волны считает обычная цепочка пружинок в JS, сюда приходят готовые высоты */
+const POOL=HEAD+`
+uniform sampler2D C,F;uniform vec2 R;uniform float T,D,Y,AIR,PX;uniform int N;uniform vec3 K[10];
+float hh(float x){return texture(F,vec2((x/R.x*126.+1.)/128.,.5)).r;}
+float sd(vec2 p){float h=hh(p.x),k=(hh(p.x+7.)-hh(p.x-7.))/14.,q=(Y+h-p.y)/sqrt(1.+k*k);
+  for(int i=0;i<N;i++){float e=length(p-K[i].xy)-K[i].z,m=max(20.-abs(q-e),0.)/20.;q=min(q,e)-m*m*5.;}return -q;}
+vec3 at(vec2 p){return texture(C,vec2(p.x/R.x,1.-p.y/R.y)).rgb;}
+void main(){
+  float d=sd(P),e=3.,W=24.;
+  vec2 g=vec2(sd(P+vec2(e,0.))-sd(P-vec2(e,0.)),sd(P+vec2(0.,e))-sd(P-vec2(0.,e)))/(2.*e);
+  float gl=length(g);vec2 n=gl>1e-4?g/gl:vec2(0.);
+  float cov=smoothstep(-PX*.7,PX*.7,d),b=1.-clamp(d/W,0.,1.);
+  vec3 air=at(P);
+  /* дальний край поверхности: тонкая вторая волна даёт объём */
+  float back=P.y-(Y-9.-3.*sin(P.x*.017-T*.7)-hh(R.x-P.x)*.5),fb=smoothstep(-PX,PX,back)*(1.-cov)*step(back,60.);
+  air=mix(air,air*mix(.93,1.25,D)+mix(-.03,.045,D),fb);
+  vec2 off=n*pow(b,2.)*W*1.7+vec2(sin(P.y*.022+T*.9),cos(P.x*.020-T*.7))*3.2*(1.-b)+vec2(0.,-6.*(1.-b));
+  vec3 c=vec3(at(P+off*.95).r,at(P+off).g,at(P+off*1.05).b);
+  float dp=clamp(d/R.y,0.,1.);
+  c=mix(c*vec3(.90,.915,.94)+vec3(.045,.050,.058)*(1.-dp),c*vec3(.90,.905,.915)-.015,1.-D);
+  float line=(1.-smoothstep(.5,1.9,abs(d-1.1)))*gl;
+  float gleam=pow(max(.5+.5*sin(P.x*.0125+T*.42+hh(P.x)*.12),0.),2.2);
+  c+=vec3(mix(.45,.80,D))*line*(.20+.80*gleam);
+  c+=vec3(mix(.26,.10,D))*pow(b,3.)*(.55+.45*gleam);
+  float dd=(d-7.)/4.;c-=vec3(.05)*exp(-dd*dd)*D;
+  float line2=(1.-smoothstep(.4,1.5,abs(back-.8)))*(1.-cov)*.16;
+  vec3 o=mix(air+line2*mix(-.3,1.,D),c,cov);
+  O=vec4(o,1.)*mix(AIR,1.,cov);
+}`;
+
+/* ---- маленькая обёртка над WebGL ---- */
+const OPT={antialias:false,depth:false,stencil:false,premultipliedAlpha:true,failIfMajorPerformanceCaveat:!globalThis.softGL};
+const make=(cv,alpha=true)=>{
+  const g=cv.getContext('webgl2',{...OPT,alpha});if(!g)return null;
+  const buf=g.createBuffer();g.bindBuffer(g.ARRAY_BUFFER,buf);g.bufferData(g.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]),g.STATIC_DRAW);
+  g.enableVertexAttribArray(0);g.vertexAttribPointer(0,2,g.FLOAT,false,0,0);g.disable(g.DEPTH_TEST);g.blendFunc(g.ONE,g.ONE_MINUS_SRC_ALPHA);
+  const sh=(t,s)=>{const x=g.createShader(t);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS)&&!g.isContextLost())throw Error(g.getShaderInfoLog(x));return x};
+  const prog=fs=>{const p=g.createProgram();g.attachShader(p,sh(g.VERTEX_SHADER,VERT));g.attachShader(p,sh(g.FRAGMENT_SHADER,fs));g.bindAttribLocation(p,0,'a');g.linkProgram(p);
+    if(!g.getProgramParameter(p,g.LINK_STATUS)&&!g.isContextLost())throw Error(g.getProgramInfoLog(p));
+    const m={},at=n=>n in m?m[n]:m[n]=g.getUniformLocation(p,n);
+    return{use:()=>g.useProgram(p),f:(n,...v)=>g[`uniform${v.length}f`](at(n),...v),i:(n,v)=>g.uniform1i(at(n),v),v3:(n,a)=>g.uniform3fv(at(n),a),v4:(n,a)=>g.uniform4fv(at(n),a),
+      quad:(x,y,w,h)=>{g.uniform4f(at('q'),x,y,w,h);g.drawArrays(g.TRIANGLE_STRIP,0,4)}}};
+  return{g,cv,prog,w:0,h:0,px:1}};
+/* размер холста: в точках экрана, но не больше разумного */
+const fit=(o,w,h,max,area)=>{const k=Math.min(max,devicePixelRatio||1,Math.sqrt(area/(w*h)))*quality,W=Math.max(1,Math.round(w*k)),H=Math.max(1,Math.round(h*k));
+  if(o.cv.width!=W||o.cv.height!=H){o.cv.width=W;o.cv.height=H}o.w=w;o.h=h;o.px=w/W;o.g.viewport(0,0,W,H)};
+let quality=globalThis.softGL<1?globalThis.softGL:1;
+
+/* ---- цифры: каждая один раз переводится в карту расстояний ---- */
+const ABC='0123456789:',EM=216,SY=1.17,PAD=28,INF=1e20;
+let FONT='',ADV={},CAP=.72,CW=0,CH=0,MAP={},ready=false;
+const edt1=(f,o,st,n,v,z,d)=>{v[0]=0;z[0]=-INF;z[1]=INF;for(let q=0;q<n;q++)d[q]=f[o+q*st];
+  for(let q=1,k=0,s=0;q<n;q++){do{const r=v[k];s=(d[q]-d[r]+q*q-r*r)/(q-r)/2}while(s<=z[k]&&--k>-1);k++;v[k]=q;z[k]=s;z[k+1]=INF}
+  for(let q=0,k=0;q<n;q++){while(z[k+1]<q)k++;const r=v[k],e=q-r;f[o+q*st]=d[r]+e*e}};
+const edt=(f,w,h)=>{const n=Math.max(w,h),v=new Uint16Array(n),z=new Float64Array(n+1),d=new Float64Array(n);for(let x=0;x<w;x++)edt1(f,x,w,h,v,z,d);for(let y=0;y<h;y++)edt1(f,y*w,1,w,v,z,d)};
+const soft=(a,w,h,r)=>{const n=2*r+1,t=new Float32Array(w*h),u=new Float32Array(w*h);
+  for(let y=0;y<h;y++){let q=0;for(let x=-r;x<=r;x++)q+=a[y*w+clamp(x,0,w-1)];for(let x=0;x<w;x++){t[y*w+x]=q/n;q+=a[y*w+Math.min(w-1,x+r+1)]-a[y*w+Math.max(0,x-r)]}}
+  for(let x=0;x<w;x++){let q=0;for(let y=-r;y<=r;y++)q+=t[clamp(y,0,h-1)*w+x];for(let y=0;y<h;y++){u[y*w+x]=q/n;q+=t[Math.min(h-1,y+r+1)*w+x]-t[Math.max(0,y-r)*w+x]}}return u};
+let pen;
+const setFont=()=>{const c=document.createElement('canvas');pen=c.getContext('2d',{willReadFrequently:true});
+  for(const f of['-apple-system,"SF Pro Display",Inter,system-ui,sans-serif','Inter,system-ui,sans-serif','sans-serif']){pen.font=FONT=`600 ${EM}px ${f}`;if(pen.measureText('0').width>EM*.4)break}let m=0;
+  for(const x of ABC){ADV[x]=pen.measureText(x).width/EM;m=Math.max(m,ADV[x])}CAP=pen.measureText('1').actualBoundingBoxAscent/EM||.72;
+  c.width=CW=Math.ceil(m*EM)+2*PAD;c.height=CH=Math.ceil(CAP*EM*SY)+2*PAD;pen=c.getContext('2d',{willReadFrequently:true});MAP={};ready=true};
+const glyph=ch=>{if(MAP[ch])return MAP[ch];const w=CW,h=CH,n=w*h;pen.setTransform(1,0,0,1,0,0);pen.clearRect(0,0,w,h);pen.setTransform(1,0,0,SY,0,0);pen.font=FONT;pen.fillStyle='#fff';
+  pen.fillText(ch,PAD,(h-PAD)/SY);const im=pen.getImageData(0,0,w,h).data,o=new Float64Array(n),i=new Float64Array(n);
+  for(let j=0;j<n;j++){const a=im[j*4+3]/255;if(a==0)o[j]=INF;else if(a==1)i[j]=INF;else{const d=.5-a;if(d>0)o[j]=d*d;else i[j]=d*d}}
+  edt(o,w,h);edt(i,w,h);const r=new Float32Array(n),al=new Float32Array(n);for(let j=0;j<n;j++){r[j]=clamp(Math.sqrt(i[j])-Math.sqrt(o[j]),-60,60);al[j]=im[j*4+3]/255}
+  /* у самого края точнее размытое покрытие: по нему контур выходит гладким, без граней */
+  const far=soft(soft(r,w,h,2),w,h,1),g=soft(soft(soft(al,w,h,2),w,h,2),w,h,2);
+  for(let j=0;j<n;j++){const x=2*g[j]-1,ax=Math.abs(x);if(ax>.94)continue;const l=Math.log(1-x*x),q=4.3307+l/2,e=Math.sign(x)*Math.sqrt(Math.sqrt(q*q-l/.147)-q)*3.4641,k=clamp((.94-ax)/.22,0,1);far[j]+=(e-far[j])*k}
+  return MAP[ch]=far};
+const atlas=o=>{const g=o.g,t=g.createTexture(),has=new Set();g.bindTexture(g.TEXTURE_2D_ARRAY,t);g.texStorage3D(g.TEXTURE_2D_ARRAY,1,g.R16F,CW,CH,ABC.length);
+  for(const[k,v]of[[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D_ARRAY,k,v);
+  return{on:()=>g.bindTexture(g.TEXTURE_2D_ARRAY,t),need:ch=>{const i=ABC.indexOf(ch);if(i<0)return 0;if(!has.has(i)){has.add(i);g.bindTexture(g.TEXTURE_2D_ARRAY,t);g.texSubImage3D(g.TEXTURE_2D_ARRAY,0,0,0,i,CW,CH,1,g.RED,g.FLOAT,glyph(ch))}return i}}};
+
+/* цифры одного числа: каждая помнит, во что превращается и куда едет */
+const NUM=new Map(),TRK=.035;
+const digits=(e,r,dt)=>{const t=e.textContent.trim(),id=e.dataset.g;let s=NUM.get(id);if(!s)NUM.set(id,s={g:[],in:calm.matches?1:0,vi:0,em:0});
+  const c=[...t],sum=c.reduce((a,x)=>a+(ADV[x]||.3),0)-TRK*(c.length-1),em=Math.min(r.height/(CAP*SY),r.width/sum);let live=false;
+  if(!s.em||calm.matches)s.em=em;else if(Math.abs(em-s.em)>.05){s.em+=(em-s.em)*(1-Math.exp(-dt*11));live=true}
+  if(s.in!=1){const m=Math.ceil(dt/.012);for(let i=0;i<m;i++){s.vi+=(150*(1-s.in)-17*s.vi)*dt/m;s.in+=s.vi*dt/m}if(Math.abs(1-s.in)<.002&&Math.abs(s.vi)<.02){s.in=1;s.vi=0}live=true}
+  const n=c.length;let x=r.left+(r.width-sum*s.em)/2;const out=[];
+  for(let i=0;i<n;i++){const j=n-1-i,ch=c[i];let q=s.g[j];if(!q)q=s.g[j]={a:ch,b:ch,k:1,x:null,s:s.in==1&&!calm.matches?0:1};
+    if(q.b!=ch){q.a=q.k>.5?q.b:q.a;q.b=ch;q.k=calm.matches?1:0}
+    if(q.k<1){q.k=Math.min(1,q.k+dt/.34);live=true}if(q.s<1){q.s=Math.min(1,q.s+dt/.5);live=true}
+    const to=x-r.left-r.width/2;if(q.x==null||calm.matches)q.x=to;else if(Math.abs(to-q.x)>.05){q.x+=(to-q.x)*(1-Math.exp(-dt*11));live=true}
+    x+=((ADV[ch]||.3)-TRK)*s.em;out.push(q)}
+  s.g.length=n;const y=r.top+(r.height-CAP*SY*s.em)/2,ease=k=>k*k*(3-2*k),z=s.em/EM;
+  return{live,em:s.em,list:out.map(q=>({a:q.a,b:q.b,k:ease(q.k),x:r.left+r.width/2+q.x-PAD*z,y:y-PAD*z,w:CW*z,h:CH*z,bias:-(1-s.in)*.10*s.em-(1-ease(q.s))*.10*s.em+Math.sin(ease(q.k)*Math.PI)*.030*s.em}))}};
+
+/* ---- состояние кадра ---- */
+let on=false,T=2.1,mood=1,flow=0,until=0,raf=0,last=0,slow=0,sky,page,bar,stg,press=null;
+const LIGHT=()=>{const a=-2.24+Math.sin(T*.17)*.10+(one('#main')?.scrollTop||0)*.0011;return[Math.cos(a),Math.sin(a)]};
+const base=(p,o,S)=>{p.use();p.f('V',o.w,o.h);p.f('R',innerWidth,innerHeight);p.f('T',4.6+3.2*Math.sin(T*.16-.9));p.f('TT',T%200);p.f('M',mood);p.f('D',dark()?1:0);p.f('PX',o.px);p.f('S',...S);p.f('L',...LIGHT())};
+const boxes=(p,list,{fu=1,lv=-1,la=0,a=1,cl=0,h=[0,0,0],m=30,sh=2}={})=>{const B=new Float32Array(16),Z=new Float32Array(16);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,mh=1e9;
+  list.forEach((b,i)=>{const pill=b.r>=Math.min(b.w,b.h)/2-.6;B.set([b.x+b.w/2,b.y+b.h/2,b.w/2,b.h/2],i*4);Z.set([pill?Math.min(b.w,b.h)/2:Math.min(b.r*1.12,Math.min(b.w,b.h)/2),pill?2:2.45,b.m||0,0],i*4);
+    x0=Math.min(x0,b.x);y0=Math.min(y0,b.y);x1=Math.max(x1,b.x+b.w);y1=Math.max(y1,b.y+b.h);mh=Math.min(mh,b.h,b.w)});
+  p.v4('B',B);p.v4('Z',Z);p.i('N',list.length);p.f('FU',fu);p.f('LV',lv);p.f('LA',la);p.f('A',a);p.f('CL',cl);p.f('SH',sh);p.f('W',Math.min(24,mh*.42));p.f('H',...h);p.quad(x0-m,y0-m,x1-x0+2*m,y1-y0+2*m)};
+const numbers=(p,at,nm,a,lv=-1,la=0)=>{const g=at.g;p.f('A',a);p.f('LV',lv);p.f('LA',la);p.f('W',nm.em*.066);p.f('E',nm.em/EM);p.f('H',0,0,0);
+  for(const pass of[1,0]){p.f('SH',pass);for(const q of nm.list){p.f('K',at.need(q.a),at.need(q.b),q.k);at.on();p.f('X',q.bias);p.f('U',q.x,q.y,q.w,q.h);p.quad(q.x,q.y,q.w,q.h)}}};
+
+const SEEN=new WeakMap(),RAD=new WeakMap();
+const rad=e=>{let r=RAD.get(e);if(r==null)RAD.set(e,r=parseFloat(getComputedStyle(e).borderTopLeftRadius)||0);return r};
+let entry=-1e9;const enter=()=>{entry=performance.now();NUM.clear();kick(900)};
+const born=(e,t)=>{let b=SEEN.get(e);if(b==null)SEEN.set(e,b=t-entry<140?t:-1e9);return calm.matches?1:clamp((t-b)/240,0,1)};
+/* налитый уровень: пружина и затухающая волна; подпись внутри переключает цвет ровно по уровню (--l) */
+const level=(e,dt,at=e)=>{const to=e.lv;let s=at.lq;if(!s)s=at.lq={l:at==e?to:0,v:0,w:0};if(calm.matches){s.l=to;s.v=s.w=0}
+  else{const m=Math.ceil(dt/.012),h=dt/m;for(let i=0;i<m;i++){s.v+=(120*(to-s.l)-13.5*s.v)*h;s.l+=s.v*h}s.w=Math.min(1,s.w*Math.exp(-dt*2.4)+Math.abs(s.v)*dt*2.6);if(Math.abs(to-s.l)<.001&&Math.abs(s.v)<.004){s.l=to;s.v=0}}
+  const l=clamp(s.l,0,1.02);if(e.ls!==l){e.ls=l;e.style.setProperty('--l',l.toFixed(4))}return{l,w:to==s.l&&(to==0||to==1)&&s.w<.02?0:s.w,live:s.v!=0||s.w>.02}};
+
+const ripe=(e,t)=>calm.matches?1:clamp((t-SEEN.get(e)-120)/620,0,1);
+const drawPage=(t,dt)=>{const box=one('#page'),v=one('.view:not([hidden])');if(!box||!v)return false;const o=box.getBoundingClientRect();if(!o.width)return false;let live=false;
+  if(page.w!=o.width||page.h!=o.height){page.cv.style.width=o.width+'px';page.cv.style.height=o.height+'px'}fit(page,o.width,o.height,3,7e6);const g=page.g;g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.enable(g.BLEND);const p=page.p;base(p,page,[o.left,o.top]);const done=new Set(),all=[];
+  for(const e of v.querySelectorAll('.g')){if(done.has(e))continue;const mates=e.parentElement.classList.contains('fuse')?[...e.parentElement.children].filter(x=>x.classList.contains('g')).slice(0,4):[e];mates.forEach(x=>done.add(x));
+    const list=[],b=born(e,t),w=ripe(e,t);let hot=[0,0,0];
+    for(const x of mates){const r=x.getBoundingClientRect();if(!r.width)continue;const k=(1-b)*.05;list.push({x:r.left-o.left+r.width*k,y:r.top-o.top+r.height*k,w:r.width*(1-2*k),h:r.height*(1-2*k),r:rad(x),m:x.classList.contains('white')?.97:0});
+      if(press&&press.e==x)hot=[press.x-o.left,press.y-o.top,press.k]}
+    if(!list.length||list.every(r=>r.y+o.top>innerHeight+260||r.y+r.h+o.top<-260))continue;
+    let lv=-1,la=0;if(e.lv!=null){const s=level(e,dt);lv=s.l;la=s.w;live||=s.live}
+    if(b<1||mates.length>1&&w<1)live=true;all.push([list,{fu:mates.length>1?7+27*Math.max(hot[2],1-w):1,lv,la,a:b,h:hot}])}
+  for(const sh of[1,0])for(const[l,x]of all)boxes(p,l,{...x,sh});
+  const ns=v.querySelectorAll('.num[data-g]');if(ns.length&&ready){const p=page.n;base(p,page,[o.left,o.top]);page.at||=Object.assign(atlas(page),{g});p.i('F',0);
+    for(const e of ns){const r=e.getBoundingClientRect(),d=digits(e,{left:r.left-o.left,top:r.top-o.top,width:r.width,height:r.height},dt);let lv=-1,la=0;if(e.lv!=null){const s=level(e,dt,NUM.get(e.dataset.g));lv=s.l;la=s.w;live||=s.live}live||=d.live;numbers(p,page.at,d,1,lv,la)}}
+  return live};
+
+/* нижнее меню: капсула, круглая кнопка и капля-линза, которая ездит под пальцем */
+const drawBar=()=>{const c=bar.cv,o=c.getBoundingClientRect();if(!o.width)return;fit(bar,o.width,o.height,3,3e6);const g=bar.g;g.clearColor(0,0,0,0);g.clear(g.COLOR_BUFFER_BIT);g.enable(g.BLEND);const p=bar.p;base(p,bar,[o.left,o.top]);
+  const r=e=>{const b=e.getBoundingClientRect();return{x:b.left-o.left,y:b.top-o.top,w:b.width,h:b.height,r:99}},n=one('#nav'),u=one('#plus');if(!n)return;
+  const on=press&&(press.e==n||press.e==u),k=on?press.k:0;boxes(p,[r(n),r(u)],{fu:7+27*Math.max(k,clamp(1-(performance.now()-entry)/700,0,1)*(calm.matches?0:1)),cl:1,h:on?[press.x-o.left,press.y-o.top,press.k]:[0,0,0]});
+  const l=one('#nav .lens');if(l)boxes(p,[{...r(l),m:lens.m}],{cl:1,m:14})};
+const lens={m:.13};
+
+/* ---- «Тяга»: жидкость, капли, цифры таймера ---- */
+const PN=128,hs=new Float32Array(PN),hv=new Float32Array(PN),hu=new Float32Array(PN);let st=null;
+const poke=(x,f,w=5)=>{const c=clamp(x/innerWidth,0,1)*(PN-3)+1;for(let i=1;i<PN-1;i++)hv[i]+=f*Math.exp(-((i-c)**2)/(2*w*w))};
+const splash=(x,y,n,f)=>{if(!st||calm.matches)return;for(let i=0;i<n&&st.d.length<10;i++){const a=(Math.random()-.5)*1.5;st.d.push({x:x+(Math.random()-.5)*26,y,r:4+Math.random()*8,vx:Math.sin(a)*f*.55,vy:-Math.cos(a)*f*(.6+Math.random()*.5)})}};
+const stageInit=()=>{if(stg)return stg;const cv=one('#gs');stg=make(cv);if(!stg)return null;const g=stg.g;stg.sky=stg.prog(SKY);stg.n=stg.prog(BODY(true));stg.pool=stg.prog(POOL);
+  stg.tex=g.createTexture();stg.fb=g.createFramebuffer();stg.ht=g.createTexture();g.bindTexture(g.TEXTURE_2D,stg.ht);g.texImage2D(g.TEXTURE_2D,0,g.R16F,PN,1,0,g.RED,g.FLOAT,hs);
+  for(const t of[stg.ht,stg.tex]){g.bindTexture(g.TEXTURE_2D,t);for(const[k,v]of[[g.TEXTURE_MIN_FILTER,g.LINEAR],[g.TEXTURE_MAG_FILTER,g.LINEAR],[g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE],[g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE]])g.texParameteri(g.TEXTURE_2D,k,v)}
+  return stg};
+const drawStage=(t,dt)=>{const o=stg,g=o.g,W=innerWidth,H=innerHeight,cw=o.cv.width,ch=o.cv.height;fit(o,W,H,2,3e6);
+  if(cw!=o.cv.width||ch!=o.cv.height||!o.sized){o.sized=1;g.bindTexture(g.TEXTURE_2D,o.tex);g.texImage2D(g.TEXTURE_2D,0,g.RGBA8,o.cv.width,o.cv.height,0,g.RGBA,g.UNSIGNED_BYTE,null);g.bindFramebuffer(g.FRAMEBUFFER,o.fb);g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,o.tex,0);st.key=''}
+  /* сцена под водой: фон и цифры; пересчитывается, только когда сменились цифры */
+  const e=one('#u-t'),r=e.getBoundingClientRect(),nm=ready?digits(e,r,dt):null,key=[e.textContent,dark(),r.top,W,H,st.shade>.99].join();
+  if(key!=st.key||nm?.live||st.flow>.01){st.key=key;g.bindFramebuffer(g.FRAMEBUFFER,o.fb);g.disable(g.BLEND);base(o.sky,o,[0,0]);o.sky.quad(0,0,W,H);if(nm){g.enable(g.BLEND);base(o.n,o,[0,0]);o.at||=Object.assign(atlas(o),{g});o.n.i('F',0);numbers(o.n,o.at,nm,1)}g.bindFramebuffer(g.FRAMEBUFFER,null)}
+  /* уровень */
+  const m=Math.ceil(dt/.008),h=dt/m,goal=st.out?H+70:st.goal();for(let i=0;i<m;i++){if(calm.matches){st.y=goal;st.v=0}else{st.v+=((goal-st.y)*(st.out?30:st.kk)-st.v*(st.out?9.5:st.cc))*h;st.y+=st.v*h}}
+  for(let q=0,n=clamp(Math.round(dt*180),1,12);q<n;q++){for(let i=1;i<PN-1;i++)hv[i]+=(hs[i-1]+hs[i+1]-2*hs[i])*.30-hs[i]*.0035;for(let i=1;i<PN-1;i++){hv[i]*=.986;hs[i]+=hv[i]}hs[0]=hs[1];hs[PN-1]=hs[PN-2]}
+  const A=calm.matches?0:1+Math.min(1.8,Math.abs(st.v)/420);for(let i=0;i<PN;i++){const x=i/PN*W;hu[i]=clamp(hs[i],-90,90)+A*(3.*Math.sin(x*.0135+T*1.05)+1.7*Math.sin(x*.027-T*1.5))}
+  for(let q=0;q<3;q++){let a=hu[0];for(let i=1;i<PN-1;i++){const b=hu[i];hu[i]=(a+2*b+hu[i+1])/4;a=b}}
+  for(const d of st.d){d.vy+=1500*dt;d.x+=d.vx*dt;d.y+=d.vy*dt}
+  st.d=st.d.filter(d=>{const s=st.y+hu[clamp(Math.round(d.x/W*PN),0,PN-1)];if(d.vy>0&&d.y-d.r>s+6){poke(d.x,d.r*.34,3);return false}return d.y<H+60&&d.x>-40&&d.x<W+40});
+  st.air+=((st.out?0:st.full?1:0)-st.air)*(1-Math.exp(-dt*(st.out?14:9)));if(calm.matches)st.air=st.out?0:1;if(!st.full&&!st.out&&st.y<st.top+30)st.full=1;if(!st.out)st.rise?.(st.y,st.air>.55);
+  g.disable(g.BLEND);const p=o.pool;p.use();p.f('V',o.w,o.h);g.activeTexture(g.TEXTURE1);g.bindTexture(g.TEXTURE_2D,o.ht);g.texSubImage2D(g.TEXTURE_2D,0,0,0,PN,1,g.RED,g.FLOAT,hu);g.activeTexture(g.TEXTURE0);g.bindTexture(g.TEXTURE_2D,o.tex);
+  p.i('C',0);p.i('F',1);p.f('R',W,H);p.f('T',T);p.f('D',dark()?1:0);p.f('Y',st.y);p.f('AIR',st.air);p.f('PX',o.px);const K=new Float32Array(30);st.d.forEach((d,i)=>K.set([d.x,d.y,d.r],i*3));p.v3('K',K);p.i('N',st.d.length);p.quad(0,0,W,H);
+  if(st.out&&(st.y>H+50||calm.matches)){const f=st.fin;st=null;f?.()}};
+
+/* ---- кадр ---- */
+let hook=null;
+let touch=0;
+const frame=t=>{raf=0;if(st&&st.full&&!st.out&&!press&&t-touch>2600&&t-last<29&&t>until)return void(raf=requestAnimationFrame(frame));const dt=Math.min(.1,Math.max(.001,(t-last)/1000)),gap=t-last;last=t;
+  if(document.hidden)return;
+  const busy=hook?.(dt);if(!on){if(busy)go();return}
+  const act=t<until&&!calm.matches;flow+=((act?1:0)-flow)*(1-Math.exp(-dt*(act?3:1.5)));T+=dt*flow*.9;
+  if(st)T+=dt*.55;
+  if(gap>48&&gap<400&&!globalThis.softGL){if(++slow>14&&quality>.5){quality-=.25;slow=0}}else slow=Math.max(0,slow-.5);
+  let live=!!busy;const tone=one('.view:not([hidden]) .hero')?1:one('#v-today:not([hidden])')?.86:.72;if(Math.abs(tone-mood)>.004){mood=calm.matches?tone:mood+(tone-mood)*(1-Math.exp(-dt*5));live=true}
+  try{
+    if(!st||st.air<.98||st.out){fit(sky,innerWidth,innerHeight,1.25,1.4e6);base(sky.p,sky,[0,0]);sky.p.quad(0,0,innerWidth,innerHeight);live=drawPage(t,dt)||live;drawBar()}
+    if(st){drawStage(t,dt);live=true}
+  }catch(e){console.warn('glass',e);off();return}
+  if(press){const to=press.up?0:1;press.k+=(to-press.k)*(1-Math.exp(-dt*(press.up?7:16)));if(press.up&&press.k<.01)press=null;live=true}
+  if(live||t<until||flow>.004)go()};
+const go=()=>{if(!raf){if(performance.now()-last>120)last=performance.now()-16;raf=requestAnimationFrame(frame)}};
+const kick=(ms=1100)=>{until=Math.max(until,performance.now()+ms);go()};
+const dry=()=>{if(!st)return;const f=st.out&&st.fin;st=null;one('#stage').classList.add('flat');f?.()};
+const off=()=>{on=false;root.classList.remove('gl');root.classList.add('nogl');dry()};
+
+const start=()=>{try{sky=make(one('#sky'),false);page=make(one('#gl'));bar=make(one('#gn'));if(!sky||!page||!bar)return off();sky.p=sky.prog(SKY);page.p=page.prog(BODY(false));page.n=page.prog(BODY(true));bar.p=bar.prog(BODY(false));on=true;root.classList.add('gl');root.classList.remove('nogl')}catch(e){console.warn('glass',e);off()}};
+/* на айфоне и маке шрифт системный, San Francisco; остальным нужен Inter */
+const inter=CSS.supports('font','-apple-system-body')?null:new Promise(r=>{const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap';l.onload=()=>document.fonts.load('600 80px Inter','0123456789:').then(r,r);l.onerror=r;document.head.append(l);setTimeout(r,2500)});
+const stir=f=>{if(!calm.matches)for(const s of NUM.values())if(s.lq)s.lq.w=Math.min(1,s.lq.w+f)};
+const init=()=>{start();if(!on)return;
+  const wait=CSS.supports('font','-apple-system-body')?Promise.resolve():inter;
+  wait.then(()=>{setFont();kick(1600);const rest=[...ABC],idle=globalThis.requestIdleCallback||(f=>setTimeout(f,60)),next=()=>{const c=rest.shift();if(c){glyph(c);idle(next)}else if(!stg&&on)idle(()=>{try{stageInit()}catch{}})};setTimeout(()=>idle(next),1200)});
+  for(const c of[one('#sky'),one('#gl'),one('#gn'),one('#gs')]){c.addEventListener('webglcontextlost',e=>{e.preventDefault();if(c.id=='gs'){stg=null;dry()}else off()});c.addEventListener('webglcontextrestored',()=>{if(c.id!='gs')start();kick()})}
+  let sy=0;one('#main').addEventListener('scroll',e=>{const y=e.target.scrollTop;stir(Math.min(.09,Math.abs(y-sy)*.004));sy=y;kick(260)},{passive:true});addEventListener('resize',()=>kick(400));
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick(1200)});addEventListener('pageshow',()=>kick(600));
+  new ResizeObserver(()=>kick(200)).observe(one('#page'));new MutationObserver(()=>{kick(400)}).observe(root,{attributes:true,attributeFilter:['data-theme']});sysDark.addEventListener('change',()=>kick(400));
+  addEventListener('pointerdown',e=>{const b=e.target.closest?.('.g,#nav,#plus');if(b){press={e:b.closest('#nav')||b,x:e.clientX,y:e.clientY,k:press?.k||0,up:false}}stir(.28);touch=performance.now();kick(1500)},{passive:true});
+  addEventListener('pointermove',e=>{if(press&&!press.up){press.x=e.clientX;press.y=e.clientY;kick(300)}},{passive:true});
+  for(const n of['pointerup','pointercancel'])addEventListener(n,()=>{if(press)press.up=true},{passive:true});
+  kick(2600)};
+
+/* открыть и закрыть жидкость; goal() говорит, где сейчас уровень */
+const pool={
+  open({goal,top,still,rise}){if(!on||!stageInit())return false;hs.fill(0);hv.fill(0);st={y:still?goal():innerHeight+40,v:still?0:-900,kk:46,cc:9.5,goal,top,rise,d:[],air:still?1:0,full:still?1:0,key:'',flow:0};if(!still)for(let i=1;i<PN-1;i++)hv[i]=(Math.sin(i*.21+T)+Math.sin(i*.11+2)*1.5)*1.25;until=performance.now()+2000;go();return true},
+  calm(){if(st){st.kk=10;st.cc=6}},
+  close(fin){if(!st||!on){st=null;return fin?.()}st.out=1;st.fin=fin;st.v=Math.max(st.v,250);for(let i=1;i<PN-1;i++)hv[i]+=Math.sin(i*.2)*1.3;go()},
+  drop(){st=null;kick()},poke,splash,get y(){return st?.y??0},get active(){return!!st}};
+return{init,kick,enter,pool,lens,set hook(f){hook=f},get on(){return on}};
+})();
+</script>
+<script>
+{
+/* ---------- 1. Мелочи ---------- */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],root=document.documentElement;
+const MIN=6e4,HOUR=36e5,DAY=864e5,now=()=>Date.now(),E=s=>String(s??'').replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
+const pl=Core.plural,DD=['день','дня','дней'],WW=['неделя','недели','недель'],HH=['час','часа','часов'],MM=['минута','минуты','минут'],RAZ=['раз','раза','раз'];
+const WD=['пн','вт','ср','чт','пт','сб','вс'],WDL=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
+/* solo: своя страница вне Claude, записи лежат в самом телефоне. app: открыто со значка на экране «Домой» */
+const solo=!!globalThis.SOLO,app=navigator.standalone===true||matchMedia('(display-mode:standalone)').matches,phone=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),p2=n=>String(n).padStart(2,'0'),cap=s=>s?s[0].toUpperCase()+s.slice(1):'';
+const day=(x,o={day:'numeric',month:'long'})=>new Date(x).toLocaleDateString('ru-RU',o);
+const uid=()=>now().toString(36)+Math.random().toString(36).slice(2,7),any=a=>a[Math.floor(Math.random()*a.length)];
+const box={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+
+/* пружина для CSS: кривая с лёгким перелётом, как в iOS */
+const spr=(k,c)=>{const w=Math.sqrt(k),z=Math.min(.999,c/2/w),d=w*Math.sqrt(1-z*z),f=t=>1-Math.exp(-z*w*t)*(Math.cos(d*t)+z*w/d*Math.sin(d*t));let T=.12;for(;T<3&&(Math.abs(f(T)-1)>.0016||Math.abs(f(T+.02)-1)>.0016);T+=1/60);
+  const n=Math.ceil(T*50);return[`linear(${Array.from({length:n+1},(_,i)=>i==n?1:+f(i/n*T).toFixed(4)).join()})`,Math.round(T*1000)]};
+let S2=['cubic-bezier(.2,1.1,.3,1)',560];
+if(CSS.supports('transition-timing-function','linear(0,1)')){const S1=spr(520,24);S2=spr(270,25);for(const[n,v]of[['--s1',S1[0]],['--d1',S1[1]+'ms'],['--s2',S2[0]],['--d2',S2[1]+'ms']])root.style.setProperty(n,v)}
+const glide=(e,frames,ms=S2[1],easing=S2[0])=>{if(calm.matches||!e)return null;Glass.kick(ms+80);return e.animate(frames,{duration:ms,easing})};
+
+/* обновить кусок страницы, не трогая то, что не изменилось */
+const morph=(a,b)=>{
+  if(a.nodeType!=1){if(a.data!==b.data)a.data=b.data;return}
+  for(const{name,value}of[...b.attributes])if(a.getAttribute(name)!==value)a.setAttribute(name,value);
+  for(const{name}of[...a.attributes])if(name!='open'&&!b.hasAttribute(name))a.removeAttribute(name);
+  let x=a.firstChild;
+  for(const y of[...b.childNodes]){if(x&&x.nodeName===y.nodeName){const n=x.nextSibling;morph(x,y);x=n}else a.insertBefore(y,x)}
+  while(x){const n=x.nextSibling;x.remove();x=n}
+};
+
+/* ---------- 2. Значки: одна тонкая линия ---------- */
+const P=d=>`<path d="${d}"/>`,O=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}"/>`;
+const I={plus:P('M12 5v14M5 12h14'),minus:P('M6 12h12'),back:P('M14.500 5.500L8 12l6.500 6.500'),next:P('M9.500 5.500L16 12l-6.500 6.500'),x:P('M6.500 6.500l11 11M17.500 6.500l-11 11'),check:P('M5.500 12.500l4.300 4.300L18.500 7.500'),
+dots:`<g fill="currentColor" stroke="none">${O(5.6,12,1.65)}${O(12,12,1.65)}${O(18.4,12,1.65)}</g>`,
+up:P('M12 19V5.500M6.500 11L12 5.500l5.500 5.500'),down:P('M12 5v13.500M6.500 13l5.500 5.500 5.500-5.500'),
+edit:P('M4.500 19.500l1-4.300L16 4.700a1.900 1.900 0 0 1 2.700 0l.6.6a1.900 1.900 0 0 1 0 2.700L8.800 18.500zM14 6.700l3.300 3.300'),
+box:P('M3.800 5h16.400v4.200H3.800zM5.300 9.200v9.300h13.400V9.200M10 12.800h4'),bin:P('M4.500 6.700h15M9.300 6.700V4.500h5.400v2.200M6.500 6.700l.8 12.800h9.400l.8-12.800M10.200 10.500v5.300M13.800 10.500v5.300'),
+hist:`<rect x="4" y="5.500" width="16" height="14.500" rx="3"/>${P('M4 10.200h16M8.500 3.500v4M15.500 3.500v4')}`,copy:`<rect x="8.500" y="8.500" width="11" height="11.500" rx="2.600"/>${P('M15.500 8.500V6.600A2.600 2.600 0 0 0 12.900 4H7.100a2.600 2.600 0 0 0-2.600 2.600v6.300a2.600 2.600 0 0 0 2.600 2.600h1.400')}`,file:P('M12 14.500V4M8 7.500L12 3.700l4 3.800M7.500 11H5.500v9h13v-9h-2'),paste:P('M12 3.800v10.500M8 10.800l4 3.800 4-3.800M5.500 14v6h13v-6'),
+slip:P('M5 7.500l4.800 5 3.200-3 6 6.500M19 11.500V16h-4.500'),
+today:O(12,12,8.2)+P('M8.500 12.300l2.500 2.400 4.600-5'),pull:P('M3 9.300c1.500-1.600 3-1.600 4.500 0s3 1.600 4.500 0 3-1.600 4.500 0 3 1.600 4.500 0M3 15.300c1.500-1.600 3-1.600 4.500 0s3 1.600 4.500 0 3-1.600 4.500 0 3 1.600 4.500 0'),
+sum:P('M6 19v-5.500M12 19V5M18 19v-9.500'),more:P('M4 8h9.300M18.700 8H20M4 16h1.300M10.700 16H20')+O(16,8,2.7)+O(8,16,2.7),
+book:P('M12 6.800C10 5.300 7.200 4.800 4 5.200v12.700c3.200-.4 6 .1 8 1.600 2-1.500 4.800-2 8-1.600V5.200c-3.200-.4-6 .1-8 1.600zM12 6.800v12.700'),drop:P('M12 3.500c3.900 4.600 6.200 7.500 6.200 10.700a6.200 6.200 0 0 1-12.400 0C5.800 11 8.100 8.100 12 3.500z'),
+bell:P('M3 10.300v3.400M6.300 7.500v9M17.700 7.500v9M21 10.300v3.400M6.300 12h11.400'),can:P('M13.200 3.500L6 13.500h5.200l-.9 7L18 10.300h-5.400z'),candy:O(12,12,4)+P('M9.200 9.200L4.500 8.700l4.200-4.200zM14.800 14.800l4.700.5-4.200 4.200z'),
+code:P('M8 7l-5 5 5 5M16 7l5 5-5 5M13.600 5l-3.200 14'),talk:P('M4 5.500h16v11.300h-8.300L7.500 20.300v-3.500H4z'),cig:P('M3 14.500h12v4H3zM18 14.500v4M21 14.500v4M18 11.500c0-2.600-3-2.200-3-4.700M21 11.500c0-3.700-3-3.600-3-7.200'),
+phone:`<rect x="7" y="3" width="10" height="18" rx="2.600"/>${P('M11 18.200h2')}`,moon:P('M19.600 14.600A8 8 0 1 1 9.400 4.400a6.600 6.600 0 0 0 10.200 10.200z')};
+const ic=(n,s=24)=>`<svg class="ic" viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true">${I[n]||I.check}</svg>`;
+/* класс g значит «это стекло»: его рисует glass.js */
+const key=(c,a,x)=>`<button type="button" class="key ${c}" data-p ${a}>${x}</button>`;
+const keys=(name,list,on,c='g')=>`<div class="keys ${c}">${list.map(([v,n])=>`<button type="button" class="key" data-p data-a="set" data-f="${name}" data-v="${E(v)}" aria-pressed="${v==on}">${n}</button>`).join('')}</div>`;
+
+const row=(a,i,t,off)=>`<button class="row ${a=='ask'?'del':''}" data-p data-a="${a}" ${off?'disabled':''}><span>${t}</span>${ic(i,21)}</button>`;
+
+/* ---------- 3. Данные ---------- */
+const COL={pink:'малиновый',red:'красный',orange:'оранжевый',lemon:'жёлтый',lime:'зелёный',mint:'мятный',sky:'синий',lilac:'фиолетовый'};
+const CAT=[{name:'Читать',kind:'do',color:'sky',icon:'book',target:20,step:5,unit:'страниц',sub:'20 страниц в день'},
+{name:'Вода',kind:'do',color:'mint',icon:'drop',target:8,step:1,unit:'стаканов',sub:'8 стаканов в день'},
+{name:'Тренировка',kind:'do',color:'orange',icon:'bell',freq:'week',per:3,sub:'3 раза в неделю'},
+{name:'Энергетики',idea:'Без энергетиков',kind:'quit',color:'lime',icon:'can'},
+{name:'Писать код',kind:'do',color:'lilac',icon:'code',sub:'Каждый день'},
+{name:'Курение',idea:'Без сигарет',kind:'quit',color:'red',icon:'cig'},
+{name:'Английский',kind:'do',color:'lemon',icon:'talk',target:15,step:5,unit:'минут',sub:'15 минут в день'},
+{name:'Сладкое',idea:'Без сладкого',kind:'quit',color:'pink',icon:'candy'},
+{name:'Соцсети',idea:'Без соцсетей',kind:'quit',color:'lilac',icon:'phone'},
+{name:'Лечь до часа',kind:'do',color:'sky',icon:'moon',sub:'Каждый день'}];
+const cat=n=>CAT.find(c=>c.name==n);
+const fresh=({name,kind,color,freq='day',per=3,target=1,step=1,unit=''})=>kind=='quit'?{name,kind,color,why:'',start:now(),price:0,cur:'₴'}:{name,kind,color,why:'',freq,per,days:[0,1,2,3,4,5,6],target,step,unit};
+
+const store=makeStore({use:globalThis.claude?.use,local:(()=>{try{return localStorage}catch{return null}})(),onChange:()=>sync(),onError:m=>toast(m)});
+const end=()=>store.state.settings.end||0,today=()=>Core.dayOf(now(),end()),own=()=>Object.entries(store.state.settings.own).filter(([,t])=>t);
+/* H: то, что на экране. Каждая запись = сохранённая привычка h + посчитанное по ней */
+let H=[],lastDay='';
+const look=([id,h])=>{const b={id,h,name:String(h.name||'Без названия'),kind:h.kind=='quit'?'quit':'do',color:COL[h.color]?h.color:'pink',why:String(h.why||'')};
+  if(b.kind=='quit'){const q=Core.quit(h,now(),end());return{...b,q,start:now()-q.cur}}
+  const s=Core.doing(h,now(),end());return{...b,s,goal:s.today.goal,v:s.today.val,step:Math.max(1,+h.step||1),unit:String(h.unit||''),per:s.unit=='week'?s.week.per:0}};
+const load=()=>{lastDay=today();H=Object.entries(store.state.habits).filter(([,h])=>!h.arch).sort(([,a],[,b])=>(+a.order||0)-(+b.order||0)||(+a.made||0)-(+b.made||0)).map(look)};
+const get=id=>H.find(h=>h.id==id)||(store.state.habits[id]&&look([id,store.state.habits[id]])),of=b=>get(b.closest('[data-id]')?.dataset.id);
+
+/* ---------- 4. Время и отметки ---------- */
+const MS=[1,3,7,14,30,60,90,180,365];
+const lap=ms=>{const d=ms/DAY,i=MS.findIndex(m=>m>d);if(i<0){const a=Math.floor(d/365)*365;return{b:a+365,f:(d-a)/365,left:(a+365)*DAY-ms}}const a=i?MS[i-1]:0;return{b:MS[i],f:(d-a)/(MS[i]-a),left:MS[i]*DAY-ms}};
+const cnt=ms=>{const m=Math.floor(ms/MIN),h=Math.floor(m/60),d=Math.floor(h/24);return d?[d,pl(d,DD),`${h%24} ч ${m%60} мин`]:h?[h,pl(h,HH),`${m%60} мин`]:[m,pl(m,MM),`${Math.floor(ms/1000)%60} с`]};
+const big=ms=>ms>=DAY?Core.days(ms/DAY):Core.span(ms);
+const run=s=>s.run?`${s.run} ${pl(s.run,s.unit=='week'?WW:DD)} подряд`:s.best?'Начни новый стрик':s.unit=='week'?'Первая неделя':'Первый день';
+
+/* ---------- 5. Карточки ---------- */
+const dots=(h,c='')=>`<button class="more ${c}" data-p data-a="menu" aria-label="${E(h.name)}: изменить, история, удалить">${ic('dots',22)}</button>`;
+const rec=h=>h.q.tries.length<2?'':`<p class="rec">${h.q.bestNow?'Это твой <b>рекорд</b>':`Рекорд <b>${big(h.q.best)}</b>`}</p>`;
+const pullKey=(h,c)=>key('knob '+c,`data-a="pull" aria-label="Тянет: ${E(h.name)}, переждать 10 минут"`,'<span class="lab">Тянет</span>');
+const quit=(h,hero)=>`<article class="tile quit ${hero?'hero':'g'} c-${h.color}" data-id="${h.id}"><button class="bodyhit" data-a="hist" aria-label="${E(h.name)}: история и календарь"></button><h2 class="dot">${E(h.name)}</h2>
+  <p class="count"><b class="num"${hero?` data-g="${h.id}"`:''}></b><span><b class="u"></b><span class="r"></span></span></p>
+  ${hero?'':'<div class="line"><i></i></div>'}<p class="next"><span></span><b></b></p>${rec(h)}
+  ${hero?`<div class="foot fuse">${pullKey(h,'g white')}${key('g','data-a="slip"','Сорвался')}</div>`:pullKey(h,'')}${dots(h,hero?'g':'')}</article>`;
+const launch=h=>`<article class="tile quit launch g" data-id="${h.id}"><div><h2>${E(h.name)}</h2><p class="rec">${h.q.urges?`Переждал ${h.q.urges} ${pl(h.q.urges,RAZ)}`:'Ещё ни разу не пережидал'}</p></div>${pullKey(h,'white g')}</article>`;
+const doT=h=>`<article class="tile do g c-${h.color}" data-id="${h.id}"><button class="hit" data-a="hit"><span class="lay"></span><span class="win" aria-hidden="true"><span class="lay"></span></span></button>${dots(h)}${h.goal>1?`<button class="less" data-p data-a="less" aria-label="Убавить ${h.step}"><i>${ic('minus',18)}</i></button>`:''}</article>`;
+const slot=p=>`<button class="slot g c-${p.color}" data-p data-a="take" data-n="${p.name}">${ic(p.icon,20)}${p.idea||p.name}</button>`;
+const face=h=>{const s=h.s,t=s.today,u=E(h.unit),nm=`<span class="nm dot">${E(h.name)}</span>`;
+  const state=t.skip?'Пропуск, стрик цел':t.done?'Сделано сегодня':!t.planned?'Сегодня выходной':'Нажми, когда сделал';
+  if(h.per)return nm+`<span class="wk">${Array.from({length:Math.max(h.per,s.week.n)},(_,i)=>`<i class="${i<s.week.n?'y':''}"></i>`).join('')}</span><span class="em">${s.week.n} из ${h.per} за неделю</span><span class="st">${h.goal>1&&!t.done?`Сегодня ${h.v} из ${h.goal} ${u}`:run(s)}</span>`;
+  return nm+(h.goal>1?`<span class="val"><b class="num ${h.v>99?'w':''}">${h.v}</b><em>из ${h.goal}<br>${u}</em></span><span class="st">${t.skip||!t.planned&&!t.val?state:run(s)}</span>`:`<span class="val"><b class="num ${s.run>99?'w':''}">${s.run}</b><em>${pl(s.run,DD)}<br>подряд</em></span><span class="st">${state}</span>`)};
+const put=(e,s,t)=>{const x=$(s,e);if(x&&x.textContent!==String(t)){x.textContent=t;return true}};
+const paint=(h,e)=>{
+  if(!e||!h)return;
+  if(h.kind=='do'){const t=h.s.today,p=t.done?1:Math.min(1,h.v/h.goal),f=face(h);if(e.lv!==p){e.lv=p;Glass.kick(1400);if(!Glass.on)e.style.setProperty('--l',p)}
+    e.classList.toggle('done',p>=1);e.classList.toggle('part',p>0&&p<1);if(e.face!=f){e.face=f;$$('.lay',e).forEach(l=>l.innerHTML=f)}
+    const l=$('.less',e);if(l)l.hidden=!h.v;const b=$('.hit',e);b.setAttribute('aria-pressed',p>=1);
+    b.setAttribute('aria-label',`${h.name}: ${h.per?`${h.s.week.n} из ${h.per} за неделю`:h.goal>1?`${h.v} из ${h.goal} ${h.unit}`:p?'сделано':'не отмечено'}`);return}
+  put(e,'.lab',wait?.id==h.id&&left()?clock(left()):'Тянет');const nu=$('.count .num',e);if(!nu)return;
+  const ms=now()-h.start,[n,u,r]=cnt(ms),s=lap(ms);if(put(e,'.count .num',n))Glass.kick(900);put(e,'.u',u);put(e,'.r',r);
+  const na=s.b==1?'До первых суток':`До ${s.b} дней`,nb=Core.span(s.left+MIN-1);put(e,'.next span',na);put(e,'.next b',nb);const ln=$('.line',e);if(ln)ln.style.setProperty('--f',s.f.toFixed(4));else nu.lv=s.f};
+
+/* ---------- 6. Экраны ---------- */
+const title=()=>cap(day(Core.parse(today()),{weekday:'long',day:'numeric',month:'long'}));
+const todo=()=>{const d=H.filter(h=>h.kind=='do'&&Core.due(h.h,now(),end())),n=d.filter(h=>!h.s.today.done).length;return!d.length?'':n?`Осталось отметить: ${n}`:'На сегодня всё отмечено'};
+const back=()=>key('back g','data-a="back"',ic('back',20)+NAV[HOME[view]||'today']);
+const strip=h=>{const t=today();let x='',n=0;for(let i=27;i>=0;i--){const c=Core.cell(h.h,Core.add(t,-i),now(),end());n+=c=='on';x+=`<i class="${c}"></i>`}
+  return`<span class="led" role="img" aria-label="${h.kind=='quit'?'Чистых':'Выполнено'} ${Core.days(n)} из 28">${x}</span>`};
+const meter=rows=>{const m=Math.max(...rows.map(r=>r[1]),1e-9);return`<div class="meter g">${rows.map(([n,v,s])=>`<p><span>${E(n)}</span><span>${s??v}</span><i aria-hidden="true"><b style="--f:${(v/m).toFixed(3)}"></b></i></p>`).join('')}</div>`};
+const kinds=h=>TIPS_DATA.cats.filter(c=>c.re.test(h.name)).map(c=>c.id);
+const tipOf=i=>i.startsWith('own-')?(t=>t&&{id:i,t,d:'Твой собственный способ.',own:1})(store.state.settings.own[i.slice(4)]):TIPS_DATA.tips.find(t=>t.id==i);
+const has=n=>H.some(h=>h.name==n);
+
+const V={
+today(){const hero=H.length==1&&H[0].kind=='quit',free=CAT.filter(c=>!has(c.name)),t=todo();
+  return`<header class="top"><h1>${title()}</h1>${hero?'':`<p class="soft" id="left">${t}</p>`}</header>
+  ${H.length?`<div class="grid ${hero?'solo':''}" id="grid">${H.map(h=>h.kind=='do'?doT(h):quit(h,hero)).join('')}</div>`:''}
+  <h2 class="sec">${H.length?'Добавить ещё':'Пока пусто. С чего начнём?'}</h2><div class="slots">${free.slice(0,H.length?4:9).map(slot).join('')}<button class="slot g" data-p data-a="go" data-to="own">${ic('edit',20)}Своя</button>${solo&&!H.length?`<button class="slot g" data-p data-a="paste">${ic('paste',20)}Вставить копию</button>`:''}</div>`},
+
+pull(){const q=H.filter(h=>h.kind=='quit'),top=Core.cravings(H.map(h=>h.h),now()).helped.map(([i,n])=>[tipOf(i),n]).filter(x=>x[0]).slice(0,4),mine=own();
+  const ks=new Set(q.flatMap(kinds)),fact=[...ks].map(k=>TIPS_DATA.facts[k]).find(Boolean),list=TIPS_DATA.tips.filter(t=>t.cats.some(c=>c=='any'||ks.has(c)));
+  return`<header class="inner"><h1>Тяга</h1><p class="soft">${q.length?'Нажми и пережди 10 минут. Тяга как волна: поднимается и спадает сама.':'Здесь появятся привычки, которые ты бросаешь. Добавь первую, и в трудный момент я помогу её переждать.'}</p></header>
+  ${q.map(launch).join('')||key('g white wide','data-a="go" data-to="add"','Добавить привычку')}
+  ${top.length?`<h2 class="sec">Тебе помогало</h2>${meter(top.map(([t,n])=>[t.t,n]))}`:''}
+  <h2 class="sec">Мои советы</h2>${mine.length?`<div class="rows g">${mine.map(([i,t])=>`<div class="row"><span>${E(t)}</span><button class="x" data-p data-a="unown" data-v="${i}" aria-label="Удалить совет: ${E(t)}">${ic('x',18)}</button></div>`).join('')}</div>`:'<p class="soft">Допиши то, что работает именно у тебя: «чай с мятой», «позвонить брату». Буду показывать первым.</p>'}
+  <form class="addown fuse"><input id="own" class="g" maxlength="70" autocomplete="off" enterkeyhint="done" aria-label="Свой совет" placeholder="Свой совет">${key('g','data-a="addown" aria-label="Добавить совет"',ic('plus',22))}</form>
+  <details><summary class="g">Все советы, ${list.length}${ic('next',18)}</summary>${fact?`<p class="soft">${E(fact.text)}</p>`:''}${list.map(t=>`<p class="tipline"><b>${E(t.t)}</b>${E(t.d)}</p>`).join('')}</details>`},
+
+sum(){if(!H.length)return`<header class="inner"><h1>Итоги</h1><p class="soft">Добавь первую привычку, и здесь появятся её дни, рекорд и история.</p></header>${key('g white wide','data-a="go" data-to="add"','Добавить привычку')}`;
+  const c=Core.cravings(H.map(h=>h.h),now()),hrs=['Ночь','Утро','День','Вечер'].map((n,i)=>[n,c.byHour[i]]);
+  return`<header class="inner"><h1>Итоги</h1><p class="soft">Последние 4 недели</p></header>${H.map(h=>`<button class="strip g c-${h.color}" data-p data-id="${h.id}" data-a="hist"><span class="hd"><b class="dot">${E(h.name)}</b><span>${h.q?big(h.q.cur):run(h.s)}</span></span>${strip(h)}</button>`).join('')}
+  <p class="soft">Яркая полоска: день чистый или цель выполнена. Нажми на привычку, чтобы открыть календарь.</p>
+  ${c.count||c.byWhy.length?`<h2 class="sec">Когда тянет</h2>${c.count?`${meter(hrs)}<p class="soft" style="margin-top:12px">Переждал ${c.count} ${pl(c.count,RAZ)}${c.avg>=60?`, в среднем за ${Core.span(c.avg*1000)}`:''}.</p>`:''}${c.byWhy.length?`<h2 class="sec">Из-за чего</h2>${meter(c.byWhy)}`:''}`:''}`},
+
+more(){const a=Object.entries(store.state.habits).filter(([,h])=>h.arch),s=store.state.status;
+  return`<header class="inner"><h1>Ещё</h1></header><div class="f"><span>Новый день начинается в</span>${keys('end',[0,1,2,3,4,5].map(n=>[n,n+':00']),end())}<p class="soft">Ложишься поздно? Поставь 4:00, и отметки после полуночи попадут во вчерашний день.</p></div>
+  <h2 class="sec">Архив</h2>${a.length?`<div class="rows g">${a.map(([id,h])=>`<div class="row" data-id="${id}"><span>${E(h.name)}</span><button class="txt" data-p data-a="unarc">Вернуть</button><button class="x" data-p data-a="ask" aria-label="Удалить ${E(h.name)}">${ic('bin',20)}</button></div>`).join('')}</div>`:'<p class="soft">Пусто. Сюда попадает то, что ты убрал с главного экрана, но не удалил.</p>'}
+  <h2 class="sec">Где всё хранится</h2><p class="soft">${solo?'Только в этом телефоне. Если удалить значок трекера, записи пропадут, поэтому иногда сохраняй копию.':s=='local'?'Только в этом браузере. Войди в Claude, чтобы привычки были на всех устройствах.':'В твоём аккаунте Claude. Записи видишь только ты, на телефоне и компьютере они одни и те же.'}</p>
+  <div class="rows g" style="margin-top:14px">${row('copy','copy','Скопировать все записи')}${solo?row('file','file','Сохранить копию файлом'):''}${row('paste','paste','Вставить записи из копии')}</div>`},
+
+add(){const list=k=>`<div class="rows g pick">${CAT.filter(c=>c.kind==k).map(c=>`<button class="row c-${c.color}" data-p data-a="take" data-n="${c.name}" ${has(c.name)?'disabled':''}>${ic(c.icon)}<span>${c.name}${c.sub||has(c.name)?`<small>${has(c.name)?'Уже есть':c.sub}</small>`:''}</span>${ic(has(c.name)?'check':'plus')}</button>`).join('')}</div>`;
+  return`<header class="inner">${back()}<h1>Новая привычка</h1></header><div class="rows g pick own"><button class="row" data-p data-a="go" data-to="own">${ic('edit')}<span>Своя привычка<small>Впиши название и цель</small></span>${ic('next')}</button></div>
+  <h2 class="sec">Бросить</h2>${list('quit')}<h2 class="sec">Делать</h2>${list('do')}`},
+
+own(){const f=F,q=f.kind=='quit';return`<header class="inner">${back()}<h1>${f.id?'Изменить':'Своя привычка'}</h1></header><form id="form" novalidate>
+  ${f.id?'':`<div class="f"><span>Что хочешь?</span>${keys('kind',[['quit','Бросить'],['do','Делать']],f.kind)}</div>`}
+  <label class="f">Название<input id="f-name" class="g" data-f="name" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder="${q?'Например, чипсы':'Например, гитара'}" value="${E(f.name)}"></label>
+  ${q?`<div class="f"><span>${f.id?'Держусь с':'Держусь'}</span>${f.id?'':keys('since',[['now','Сейчас'],['day','Со вчера'],['week','Неделю'],['date','Дата']],f.since)}${f.id||f.since=='date'?`<input id="f-start" class="g" data-f="start" type="datetime-local" aria-label="Дата и время начала" value="${f.start}">`:''}</div>`
+  :`<div class="f"><span>Как часто</span>${keys('freq',[['day','Каждый день'],['days','По дням'],['week','В неделю']],f.freq)}
+    ${f.freq=='days'?`<div class="keys g seven">${WD.map((n,i)=>`<button type="button" class="key" data-p data-a="wd" data-v="${i}" aria-pressed="${f.days.includes(i)}" aria-label="${WDL[i]}">${n}</button>`).join('')}</div>`:f.freq=='week'?keys('per',[1,2,3,4,5,6,7].map(n=>[n,n]),f.per)+`<p class="soft">${f.per} ${pl(f.per,RAZ)} в неделю, в любые дни.</p>`:''}</div>
+    <div class="f"><span>Как отмечать</span>${keys('count',[['','Просто галочка'],['1','Считать']],f.count)}</div>
+    ${f.count?`<div class="three"><label class="f">Цель<input id="f-target" class="g" data-f="target" type="text" inputmode="numeric" maxlength="6" value="${E(f.target)}"></label><label class="f">Чего<input id="f-unit" class="g" data-f="unit" maxlength="14" autocomplete="off" placeholder="страниц" value="${E(f.unit)}"></label><label class="f">За раз<input id="f-step" class="g" data-f="step" type="text" inputmode="numeric" maxlength="6" value="${E(f.step)}"></label></div>`:''}`}
+  <label class="f">Зачем мне это<textarea id="f-why" class="g" data-f="why" rows="2" maxlength="160" placeholder="${q?'Покажу, когда будет тянуть':'Необязательно'}">${E(f.why)}</textarea></label>
+  ${q?`<div class="duo"><label class="f">Тратил в день<input id="f-price" class="g" data-f="price" type="text" inputmode="decimal" maxlength="9" placeholder="0" value="${E(f.price)}"></label><label class="f">Валюта<input id="f-cur" class="g" data-f="cur" maxlength="4" autocomplete="off" value="${E(f.cur)}"></label></div>`:''}
+  <div class="f"><span>Цвет</span><div class="cols g">${Object.keys(COL).map(c=>`<button type="button" class="c-${c}" data-a="set" data-f="color" data-v="${c}" aria-pressed="${c==f.color}" aria-label="${COL[c]}">${ic('check')}</button>`).join('')}</div></div>
+  <p class="err" role="alert">${E(f.err||'')}</p>${key('g white wide','data-a="save"',f.id?'Сохранить':'Добавить')}${f.id?`<div data-id="${f.id}">${key('g wide del','data-a="ask"','Удалить привычку')}</div>`:''}</form>`},
+
+hist(){const h=get(arg);if(!h)return'';const q=h.q,s=h.s,t=today(),m=Core.parse(month),len=new Date(m.getFullYear(),m.getMonth()+1,0).getDate(),at=i=>i<0||i>=len||Core.add(month,i)>t?'':Core.cell(h.h,Core.add(month,i),now(),end());
+  const band=c=>c=='on'||c=='skip',w0=Core.wd(month);let bands='';
+  const cal=WD.map(x=>`<span>${x}</span>`).join('')+Array.from({length:len},(_,i)=>{const k=Core.add(month,i),c=Core.cell(h.h,k,now(),end()),w=(w0+i)%7,z=`${c}${k==t?' now':''}${k>t?' fut':''}`,o=i?'':` style="grid-column:${w0+1}"`;
+    if(band(at(i)))bands+=`<b class="${c}${!w||!band(at(i-1))?' ha':''}${w==6||!band(at(i+1))?' hz':''}" style="grid-area:${Math.floor((w0+i)/7)+2}/${w+1}"></b>`;
+    const say=`${day(Core.parse(k))}: ${{on:q?'чистый день':'сделано',bad:'срыв',skip:'пропуск по причине',part:'сделано частично',off:'выходной'}[c]||'нет отметки'}`;
+    return q||k>t?`<i class="${z}"${o} title="${say}">${i+1}</i>`:`<button class="${z}"${o} data-a="cycle" data-v="${k}" aria-label="${say}">${i+1}</button>`}).join('');
+  const n=(a,b)=>`<div><b>${a}</b><span>${b}</span></div>`,yr=m.getFullYear()!=Core.parse(t).getFullYear();
+  return`<header class="inner"><div class="bar">${back()}<span data-id="${h.id}">${key('round g','data-a="menu" aria-label="Действия с привычкой"',ic('dots',22))}</span></div><h1>${E(h.name)}</h1></header><div class="c-${h.color}" data-id="${h.id}">
+  <div class="gauge"><b class="dot">${q?big(q.cur):run(s)}</b>${h.why?`<span>${E(h.why)}</span>`:''}</div>
+  <div class="nums g">${q?n(big(q.best),'рекорд')+n(`${q.clean} из ${q.total}`,'чистых дней')+n(q.urges,pl(q.urges,RAZ)+' переждал')+(q.saved?n(`${Math.round(q.saved).toLocaleString('ru-RU')} ${E(h.h.cur||'')}`,'не потрачено'):n(Core.days(q.next.days),'следующая отметка'))
+    :n(s.best,'рекорд подряд')+n(s.total,'всего сделано')+(s.pct30==null?'':n(s.pct30+'%','за 30 дней')+n(day(Core.parse(s.since),{day:'numeric',month:'short'}),'первая отметка'))}</div>
+  <div class="bar month">${key('round g','data-a="month" data-v="-1" aria-label="Предыдущий месяц"',ic('back',20))}<h2>${cap(m.toLocaleDateString('ru-RU',{month:'long'}))}${yr?' '+m.getFullYear():''}</h2>${key('round g',`data-a="month" data-v="1" aria-label="Следующий месяц" ${Core.add(month,len)>t?'disabled':''}`,ic('next',20))}</div>
+  <div class="cal g"><div class="bands" aria-hidden="true">${bands}</div>${cal}</div>${q?'':'<p class="soft">Нажимай на день: сделано, пропуск по причине (болел, был в дороге, стрик цел), пусто.</p>'}
+  ${q&&q.slips.length?`<h2 class="sec">Попытки</h2>${meter(q.tries.slice(-8).reverse().map(x=>[x.now?'Сейчас':`${day(x.from,{day:'2-digit',month:'2-digit'})} – ${day(x.to,{day:'2-digit',month:'2-digit'})}`,x.len,big(x.len)]))}
+    <h2 class="sec">Срывы</h2><div class="rows g">${q.slips.slice().reverse().map(([i,x])=>`<div class="row"><span>${day(x.t,{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}${x.why||x.note?`<small>${E([x.why,x.note].filter(Boolean).join(': '))}</small>`:''}</span><button class="txt" data-p data-a="unslip" data-v="${E(i)}">Убрать</button></div>`).join('')}</div>`:''}
+  ${s&&s.unit=='day'&&s.days>=14?`<h2 class="sec">По дням недели</h2>${meter(s.byWeekday.map(([a,b],i)=>[WDL[i],b?a/b:0,`${a} из ${b}`]).filter((_,i)=>s.byWeekday[i][1]))}`:''}
+  <div class="ends">${q?key('g wide','data-a="slip"','Сорвался'):''}${key('g wide','data-a="edit"','Изменить')}${key('g wide del','data-a="ask"','Удалить привычку')}</div></div>`}};
+
+/* ---------- 7. Переходы. Адрес #hist-… и другие нужны, чтобы жест «назад» возвращал на прошлый экран ---------- */
+const NAV={today:'Сегодня',pull:'Тяга',sum:'Итоги',more:'Ещё'},TABS=Object.keys(NAV),DEEP={add:1,own:2,hist:2},HOME={add:'today',own:'today',hist:'today'};
+let view='today',arg='',tab='today',top0=0,ready=false,F=null,month='';
+const here=()=>view+(view=='hist'||view=='own'&&F?.id?'-'+(view=='hist'?arg:F.id):''),url=()=>location.hash.slice(1)||'today';
+const mark=(n,push)=>{if(url()!=n)try{push?location.hash=n:location.replace('#'+n)}catch{}};
+const tile=id=>$(`.view:not([hidden]) .tile[data-id="${CSS.escape(id)}"]`);
+const fill=()=>{for(const h of H)paint(h,tile(h.id))};
+const hush=fn=>{root.classList.add('still');fn();Glass.kick(300);requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove('still')))};
+const draw=()=>hush(()=>{$('#v-'+view).innerHTML=V[view]();fill()});
+/* данные сменились: карточки на месте, меняется только то, что изменилось */
+const redraw=()=>{if(view=='own'||view=='pull'&&$('#own')?.value)return;const e=$('#v-'+view),t=e.cloneNode(false);if(view=='today')return draw();t.innerHTML=V[view]();morph(e,t);fill();Glass.kick(300)};
+const nav=()=>{for(const b of $$('#nav [data-to]')){const v=b.dataset.to,i=TABS.indexOf(v),l=v=='pull'&&wait&&!cr&&left()?clock(left()):NAV[v];v==(HOME[view]||view)?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current');
+  put(b,'.t',l);put($$('.lens .tab')[i],'.t',l)}lensTo(TABS.indexOf(HOME[view]||view))};
+const go=(v,a='',push=!!DEEP[v])=>{
+  if(v=='own'&&!(F&&F.id==a))F=draft(a);if(v=='hist'&&!get(a))v='today';
+  const was=view;if(was=='today')top0=$('#main').scrollTop;if(NAV[v])tab=v;if(v=='hist'){HOME.hist=NAV[was]?was:tab;if(arg!=a||was!='hist')month=today().slice(0,8)+'01'}
+  HOME.own=v=='own'&&a&&was=='hist'?HOME.hist:'today';view=v;arg=a;if(v!='own')F=null;
+  for(const e of $$('.view'))if(e.hidden=e.id!='v-'+v)e.replaceChildren();if(was!=v||!ready)Glass.enter();draw();nav();mark(here(),push);$('#main').scrollTop=v=='today'&&was!=v?top0:0;
+  const d=(DEEP[v]||0)-(DEEP[was]||0);if(ready&&was!=v)glide($('#v-'+v),[{transform:d?`translateX(${d>0?40:-40}px)`:'translateY(10px)',opacity:0},{transform:'none',opacity:1}])};
+addEventListener('hashchange',()=>{const u=url();if(!ready||u==(cr&&!cr.out?'wait':here()))return;if(root.classList.contains('sheet-on'))shut();if(cr)return leave();
+  const[,v,a]=/^([a-z]+)-?(.*)$/.exec(u)||[];if(v=='wait'&&wait)return resume();go(V[v]?v:'today',a,false)});
+
+/* плитки, которые сменили место, едут туда; новая встаёт в своё гнездо */
+const shift=fn=>{const a=new Map($$('#grid .tile').map(e=>[e.dataset.id,e.getBoundingClientRect()]));fn();if(view!='today')return;
+  for(const e of $$('#grid .tile')){const o=a.get(e.dataset.id),n=e.getBoundingClientRect();if(!o)glide(e,[{transform:'scale(.7)',opacity:0},{opacity:1,offset:.3},{transform:'none'}]);else if(Math.abs(o.left-n.left)+Math.abs(o.top-n.top)>1&&Math.abs(o.width-n.width)<2)glide(e,[{transform:`translate(${o.left-n.left}px,${o.top-n.top}px)`},{transform:'none'}])}};
+
+/* сохранённое изменилось: пересчитать и показать */
+let sig='';
+const sync=()=>{const s=store.state;if(s.status=='loading')return;load();
+  const t=s.status=='lost'?'Связь с хранилищем потеряна, пробую снова. Если не пройдёт, открой страницу заново.':s.late?'Не могу загрузить свежие данные. Проверь интернет, я продолжаю пробовать.':s.status!='local'||solo&&(app||!phone)?'':solo?'Чтобы трекер открывался как приложение, нажми «Поделиться» и «На экран „Домой“». Привычки добавляй уже там: у значка на экране свои записи, отдельно от браузера.':'Всё хранится только в этом браузере. Войди в Claude, чтобы не потерять.';
+  $('#note').hidden=!t;$('#note').textContent=t;
+  if(!ready)return begin();
+  const g=JSON.stringify([H.map(h=>[h.id,h.name,h.color,h.kind,h.per,h.goal,h.unit,h.q&&rec(h)]),lastDay]);
+  if(cr&&!get(cr.id))drop();
+  if(view=='hist'&&!get(arg))go(tab);else if(view=='today'&&g==sig){fill();put(document,'#left',todo())}else redraw();
+  sig=g;nav()};
+
+/* линза нижнего меню: едет на пружине, тянется на скорости, под пальцем надувается и увеличивает значки */
+const L={x:0,v:0,to:0,p:0,pv:0,hold:false,w:0};
+const lensSet=()=>{const e=$('#nav .lens');if(!e||!L.w)return;const s=1+Math.min(.30,Math.abs(L.v)*.022),k=1+.20*L.p,sx=s*k,sy=(1-(s-1)*.45)*k,x=L.x*L.w,z=1+.13*L.p;
+  e.style.transform=`translateX(${x.toFixed(2)}px) scale(${sx.toFixed(4)},${sy.toFixed(4)})`;const t=e.firstElementChild,c=L.w/2;
+  t.style.transform=`translateX(${c}px) scale(${(z/sx).toFixed(4)},${(z/sy).toFixed(4)}) translateX(${(-x-c).toFixed(2)}px)`;t.style.transformOrigin='0 50%';
+  const n=$('#nav>.tabs'),h=L.w*sx/2-3;n.style.setProperty('--a',(x+c-h).toFixed(1)+'px');n.style.setProperty('--b',(x+c+h).toFixed(1)+'px');Glass.lens.m=.13*(1-L.p*.8)};
+const lensTo=i=>{if(i<0||L.hold)return;if(L.to==i&&L.w)return;L.to=i;if(!ready||calm.matches){L.x=i;L.v=0;lensSet()}Glass.kick(900)};
+const lensGo=dt=>{const m=Math.ceil(dt/.009),h=dt/m;let on=false;for(let q=0;q<m;q++){L.v+=((L.to-L.x)*(L.hold?620:300)-L.v*(L.hold?40:26))*h;L.x+=L.v*h;L.pv+=(((L.hold?1:Math.min(.55,Math.abs(L.v)*.05))-L.p)*330-L.pv*27)*h;L.p+=L.pv*h}
+  if(Math.abs(L.to-L.x)<.001&&Math.abs(L.v)<.01&&!L.hold&&Math.abs(L.p)<.003&&Math.abs(L.pv)<.02){if(!L.v&&!L.p&&L.x==L.to)return false;L.x=L.to;L.v=L.p=L.pv=0}else on=true;lensSet();return on||true};
+Glass.hook=dt=>calm.matches?false:lensGo(dt);
+{const n=$('#nav');let id=null,x0=0,moved=false;const at=x=>{const r=n.getBoundingClientRect();return Math.min(3.12,Math.max(-.12,(x-r.left-4)/L.w-.5))};
+  n.addEventListener('pointerdown',e=>{if(e.button)return;id=e.pointerId;x0=e.clientX;moved=false;L.hold=true;L.back=L.to;L.to=Math.round(at(x0));Glass.kick(500)});
+  addEventListener('pointermove',e=>{if(e.pointerId!=id)return;if(Math.abs(e.clientX-x0)>7)moved=true;if(moved){L.to=at(e.clientX);Glass.kick(500)}});
+  const up=e=>{if(e.pointerId!=id)return;id=null;L.hold=false;const i=Math.max(0,Math.min(3,Math.round(at(e.clientX))));if(e.type=='pointercancel'){L.to=L.back;return Glass.kick(700)}
+    if(moved){const no=x=>{x.stopPropagation();x.preventDefault()};addEventListener('click',no,{capture:true,once:true});setTimeout(()=>removeEventListener('click',no,true),50);L.to=i;Glass.kick(700);if(TABS[i]!=view)go(TABS[i])}else Glass.kick(700)};
+  addEventListener('pointerup',up);addEventListener('pointercancel',up)}
+const lensFit=()=>{L.w=($('#nav').clientWidth-8)/4;lensSet()};
+
+/* ---------- 8. Шторка, меню у кнопки и уведомления ---------- */
+const SAFE=()=>parseFloat(getComputedStyle($('#page')).getPropertyValue('padding-top'))||0;
+const sheet=(x,c='',by)=>{const s=$('#sheet'),was=root.classList.contains('sheet-on'),pop=by||was&&c.includes('pop');s.className=c+(by?' pop':'');s.innerHTML=x;s.style.transform='';s.scrollTop=0;
+  if(by){const r=by.getBoundingClientRect(),h=s.offsetHeight,w=s.offsetWidth,W=innerWidth,Y=innerHeight,l=Math.max(12,Math.min(W-w-12,r.right-w+6)),low=r.bottom+6+h<Y-14,t=low?r.bottom+6:Math.max(SAFE()+12,Math.min(r.top-6-h,Y-h-14));
+    Object.assign(s.style,{left:l+'px',top:t+'px'});s.style.transformOrigin=`${r.left+r.width/2-l}px ${low||r.top-6-h<SAFE()+12?Math.max(0,r.bottom-t-20):h}px`;s.offsetWidth}
+  else if(!pop){s.style.left=s.style.top=s.style.transformOrigin=''}
+  root.classList.toggle('pop-on',!!pop);root.classList.add('sheet-on');$('#app').inert=true;$('#stage').inert=true;if(was){if(!pop)glide(s,[{transform:'translateY(18px)'},{transform:'none'}])}else s.focus({preventScroll:true})};
+const shut=()=>{root.classList.remove('sheet-on','pop-on');$('#sheet').style.transform='';$('#stage').inert=false;if(!cr)$('#app').inert=false};
+const shead=t=>`<div class="shead"><h2 id="sh-t">${t}</h2>${key('','data-a="shut" aria-label="Закрыть"',ic('x',18))}</div>`;
+const menu=h=>{const i=H.findIndex(x=>x.id==h.id);return`${shead(E(h.name))}<div data-id="${h.id}">
+  ${h.s?`<p class="cl">Забыл отметить? Нажми на день</p><div class="days">${Array.from({length:7},(_,k)=>{const d=Core.add(today(),k-6),c=Core.cell(h.h,d,now(),end());return`<button data-a="day" data-v="${d}" aria-pressed="${c=='on'}" class="${c}">${WD[Core.wd(d)]}<b>${+d.slice(8)}</b></button>`}).join('')}</div>`:''}
+  <div class="rows">${view=='hist'?'':row('hist','hist','История')}${h.q?row('slip','slip','Сорвался'):''}${row('edit','edit','Изменить')}${H.length>1&&i>=0&&view=='today'?row('up','up','Поднять выше',i<1)+row('down','down','Опустить ниже',i==H.length-1):''}${h.h.arch?'':row('arch','box','Убрать в архив')}</div><div class="rows">${row('ask','bin','Удалить')}</div></div>`};
+{const s=$('#sheet');let y0=null,t0,dy=null;
+  s.addEventListener('pointerdown',e=>{if(e.target.matches('input')||s.scrollTop>0||s.classList.contains('pop'))return;y0=e.clientY;t0=now();dy=null});
+  s.addEventListener('pointermove',e=>{if(y0==null)return;const d=e.clientY-y0;if(dy==null&&Math.abs(d)<9)return;dy=d;s.style.transition='none';s.style.transform=`translateY(${d>0?d:d/6}px)`});
+  const stop=()=>{if(y0!=null&&dy!=null){s.style.transition='';if(dy>90||dy/(now()-t0)>.55)shut();else s.style.transform='';const no=e=>e.stopPropagation();addEventListener('click',no,{capture:true,once:true});setTimeout(()=>{removeEventListener('click',no,true);dy=null},60)}y0=null};
+  addEventListener('pointerup',stop);addEventListener('pointercancel',stop)}
+let undo=null,tt;const toast=(m,u)=>{const e=$('#toast');undo=u;e.firstElementChild.textContent=m;e.lastElementChild.hidden=!u;e.classList.add('up');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('up'),u?7000:3600)};
+
+/* ---------- 9. Сеанс «Тяга»: 10 минут, причина, советы. Уровень жидкости = сколько осталось ---------- */
+/* wait хранится в браузере: свернул приложение на середине, вернулся, таймер идёт дальше */
+const FULL=600;let wait=box.get('habits-wait'),cr=null;
+const save=()=>box.set('habits-wait',wait),left=()=>wait?Math.max(0,FULL-(now()-wait.t)/1000):0;
+const clock=s=>`${Math.floor(Math.ceil(s)/60)}:${p2(Math.ceil(s)%60)}`;
+const night=()=>{const h=new Date().getHours();return h>=23||h<6};
+const pickTip=()=>{const h=get(wait.id),ks=kinds(h),why=TIPS_DATA.why.find(w=>w.name==wait.why)?.id,no=night()?'day':'night',all=Object.fromEntries(Core.cravings(H.map(x=>x.h),now()).helped),mine=Object.fromEntries(Core.cravings([h.h],now()).helped);
+  const fits=t=>(t.cats.includes('any')||t.cats.some(c=>ks.includes(c)))&&t.when!=no;
+  let pool=TIPS_DATA.tips.filter(t=>fits(t)&&t.why.includes(why)).map(t=>({id:t.id,p:t.cats.includes('any')?0:2}));
+  if(ks.includes('alcohol')&&!wait.seen.includes('alco-doctor'))pool=[{id:'alco-doctor',p:99}];
+  else if(why!='hunger')pool.push(...own().map(([i])=>({id:'own-'+i,p:4})));
+  let fr=pool.filter(t=>!wait.seen.includes(t.id));if(!fr.length){wait.seen=[wait.tip];fr=pool.filter(t=>t.id!=wait.tip)}
+  for(const t of fr)t.p+=(mine[t.id]||0)*4+(all[t.id]||0)+Math.random()*3;
+  wait.tip=fr.reduce((a,b)=>b.p>a.p?b:a,fr[0])?.id||'water';wait.seen.push(wait.tip);save()};
+const card=()=>{
+  if(!wait)return'';if(!left())return`<h3>10 минут прошло</h3><p>Ты удержался. Если всё ещё тянет, заведи таймер ещё раз.</p><div class="pair one">${key('','data-a="again"','Ещё 10 минут')}</div>`;
+  if(!wait.why)return`<h3>Из-за чего тянет?</h3><div class="chips">${TIPS_DATA.why.map(w=>key('',`data-a="why" data-v="${w.name}"`,w.name)).join('')}</div>`;
+  const t=tipOf(wait.tip)||TIPS_DATA.tips[0],n=Core.cravings(H.map(h=>h.h),now()).helped.find(x=>x[0]==t.id)?.[1];
+  return`${n?`<span class="badge">Тебе помогало${n>1?` ${n} ${pl(n,RAZ)}`:''}</span>`:''}<h3>${E(t.t)}</h3><p>${E(t.d)}</p>${t.kind=='breathe'?'<div class="air" aria-hidden="true"><i></i><span class="a">Вдох</span><span class="b">Выдох</span></div>':''}<div class="pair">${key('','data-a="did"','Сделал')}${key('','data-a="tip"','Другой совет')}</div>`};
+const stage=$('#stage');
+const beat=()=>{if(!cr||cr.out||!wait)return;const l=left();if(put(stage,'#u-t',clock(l)))Glass.kick(500);if(!l&&!cr.over){cr.over=1;turn()}};
+const pull=(id,still)=>{const h=get(id);if(!h||cr)return;
+  if(wait?.id!=id||!left()&&!still){wait={id,t:now(),why:'',seen:[],did:[],tip:''};save()}
+  $('#u-b').innerHTML=key('back','data-a="leave"',ic('back',20)+NAV[view]);$('#u-n').textContent=h.name;$('#u-w').textContent=h.why||'Не решай сейчас. Просто дождись конца таймера.';
+  $('#u-c').innerHTML=card();$('#u-a').innerHTML=key('white','data-a="passed"','Отпустило')+key('','data-a="slip"','Сорвался');$('#u-t').textContent=clock(left());
+  cr={id,over:!left()};stage.hidden=false;$('.ui',stage).scrollTop=0;$('#app').inert=true;stage.focus({preventScroll:true});mark('wait',true);
+  /* 10:00: вода под самую шапку, 0:00: ушла */
+  const TOP=$('.ubar',stage).getBoundingClientRect().bottom+12;
+  const kids=$$('.ui>*',stage),show=e=>e.classList.add('in');kids.forEach(e=>e.classList.remove('in'));
+  const ok=Glass.pool.open({rise:(y,full)=>{for(const e of kids)if(!e.classList.contains('in')&&(full||y<e.getBoundingClientRect().top-6))show(e)},goal:()=>{const H=innerHeight,k=left()/FULL;return TOP+(H+34-TOP)*(1-k)},top:TOP,still:still||calm.matches});
+  stage.classList.toggle('flat',!ok);stage.offsetWidth;if(!ok||still||calm.matches)kids.forEach(show);root.classList.add('stage-on');setTimeout(()=>Glass.pool.calm(),1500);beat()};
+const leave=fin=>{if(!cr||cr.out)return;cr.out=1;$$('.ui>*',stage).forEach(e=>e.classList.remove('in'));root.classList.remove('stage-on');mark(here());fill();nav();
+  const end=()=>{if(!cr)return fin?.();stage.hidden=true;cr=null;$('#app').inert=root.classList.contains('sheet-on');fill();nav();Glass.kick(900);fin?.()};
+  if(Glass.pool.active)Glass.pool.close(end);else setTimeout(end,calm.matches?0:240)};
+const drop=()=>{Glass.pool.drop();cr=null;stage.hidden=true;root.classList.remove('stage-on');$('#app').inert=false;mark(here())};
+const resume=()=>{if(!wait||!get(wait.id))return;if(view!='today'&&view!='pull')go('today');pull(wait.id,true)};
+const over=()=>{wait=null;save()};
+/* смена совета: старый расплывается, новый проступает */
+const turn=()=>{const f=$('#u-c');if(calm.matches)return void(f.innerHTML=card());Glass.pool.poke(innerWidth*.5,2.6,9);f.animate([{opacity:1,filter:'blur(0)',transform:'none'},{opacity:0,filter:'blur(9px)',transform:'scale(.97)'}],{duration:150,easing:'ease-in',fill:'forwards'}).onfinish=e=>{f.innerHTML=card();e.target.cancel();f.animate([{opacity:0,filter:'blur(9px)',transform:'scale(1.03)'},{opacity:1,filter:'blur(0)',transform:'none'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})}};
+stage.addEventListener('pointerdown',e=>{if(!cr||cr.out)return;const y=Glass.pool.y;if(Math.abs(e.clientY-y)<130&&!e.target.closest('button'))Glass.pool.splash(e.clientX,y,4,430);Glass.pool.poke(e.clientX,e.target.closest('button')?2:5.5,5);cr.px=e.clientX},{passive:true});
+stage.addEventListener('pointermove',e=>{if(!cr||cr.out||!e.buttons&&e.pointerType=='mouse')return;const d=e.clientX-(cr.px??e.clientX);cr.px=e.clientX;if(d)Glass.pool.poke(e.clientX,-Math.min(3,Math.abs(d)*.14),4)},{passive:true});
+
+/* ---------- 10. Форма ---------- */
+const local=ms=>{const d=new Date(ms);return`${Core.key(d)}T${p2(d.getHours())}:${p2(d.getMinutes())}`};
+const draft=id=>{const h=id&&store.state.habits[id],x=h||{},free=Object.keys(COL).find(c=>!H.some(y=>y.color==c))||'pink',first=h?get(id).q?.tries[0].from:0;
+  return{id:h?id:'',kind:x.kind||'quit',name:x.name||'',why:x.why||'',color:COL[x.color]?x.color:h?'pink':free,since:'now',start:local(first||now()),start0:local(first||now()),price:x.price||'',cur:x.cur||'₴',freq:x.freq||'day',days:Array.isArray(x.days)?[...x.days]:[0,1,2,3,4],per:+x.per||3,count:+x.target>1?'1':'',target:+x.target>1?x.target:10,unit:x.unit||'',step:x.step||1}};
+const num=(v,a,b,d)=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)?Math.min(b,Math.max(a,n)):d};
+const refit=()=>{const e=$('#v-own'),t=e.cloneNode(false);t.innerHTML=V.own();morph(e,t);Glass.kick(300)};
+const fail=(m,i)=>{F.err=m;refit();$(i)?.focus()};
+const submit=()=>{const f=F,name=f.name.trim();if(!name)return fail('Впиши название привычки.','#f-name');
+  const h={name,color:f.color,why:f.why.trim()};
+  if(f.kind=='quit'){const old=f.id&&get(f.id).q.tries[0].from,ms=f.id?(f.start==f.start0?old:new Date(f.start).getTime()):{now:now(),day:now()-DAY,week:now()-7*DAY,date:new Date(f.start).getTime()}[f.since];
+    if(!isFinite(ms))return fail('Укажи дату и время начала.','#f-start');if(ms>now())return fail('Эта дата ещё не наступила. Поставь сейчас или раньше.','#f-start');
+    Object.assign(h,{start:ms,price:num(f.price,0,1e7,0),cur:f.cur.trim()})}
+  else{if(f.freq=='days'&&!f.days.length)return fail('Выбери хотя бы один день недели.');const target=f.count?Math.round(num(f.target,1,1e5,1)):1;
+    Object.assign(h,{freq:f.freq,days:[...f.days].sort(),per:+f.per,target,unit:target>1?f.unit.trim():'',step:target>1?Math.round(num(f.step,1,target,1)):1})}
+  if(f.id){const id=f.id,b=HOME.own;store.patch(id,Core.edit(store.state.habits[id],h,now(),end()));go(b);toast('Сохранил')}
+  else add({...h,kind:f.kind})};
+const add=h=>{if(view!='today')go('today');let id;shift(()=>id=store.create({...h,made:now()}));tile(id)?.scrollIntoView({block:'nearest',behavior:calm.matches?'auto':'smooth'});toast(`«${h.name}» теперь в списке`,()=>shift(()=>store.remove(id)));return id};
+
+/* ---------- 11. Копия и перенос. Текст «privychki:…»: внутри обычный JSON в base64, его не портят чаты и заметки ---------- */
+const PV=['привычка','привычки','привычек'],MARK='privychki:';
+const pack=()=>{const b=new TextEncoder().encode(JSON.stringify({v:1,hs:store.state.habits,s:store.state.settings}));let x='';for(const c of b)x+=String.fromCharCode(c);return MARK+btoa(x)};
+/* чужому тексту не верим: оставляем только простые значения и ключи из букв, цифр и дефиса */
+const tidy=(x,d=0)=>typeof x=='string'?x.slice(0,300):typeof x=='number'?(isFinite(x)?x:0):typeof x=='boolean'||x===null?x:d>5||typeof x!='object'?null:Array.isArray(x)?x.slice(0,400).map(y=>tidy(y,d+1)):Object.fromEntries(Object.entries(x).filter(([k])=>/^[\w-]{1,60}$/.test(k)&&k!='__proto__').map(([k,y])=>[k,tidy(y,d+1)]));
+const unpack=t=>{try{const m=/privychki:([A-Za-z0-9+/=\s]+)/.exec(t);if(!m)return null;const o=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/\s/g,'')),c=>c.charCodeAt()))),hs={};
+  for(const[k,h]of Object.entries(tidy(o.hs)||{}))if(h&&typeof h=='object'&&h.name&&(h.kind=='quit'?h.start>0:h.kind=='do'))hs[k]=h;return Object.keys(hs).length?{hs,s:tidy(o.s)||{}}:null}catch{return null}};
+const put2=async t=>{try{await navigator.clipboard.writeText(t);return true}catch{const e=document.createElement('textarea');e.value=t;e.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.append(e);e.select();let ok=false;try{ok=document.execCommand('copy')}catch{}e.remove();return ok}};
+let bag=null;
+const names=o=>{const n=Object.values(o.hs).map(h=>h.name);return n.slice(0,6).join(', ')+(n.length>6?` и ещё ${n.length-6}`:'')};
+const pasteSheet=(err='')=>{const n=bag&&Object.keys(bag.hs).length;sheet(bag?`${shead(`${n} ${pl(n,PV)} в копии`)}<p>${E(names(bag))}. Добавлю их со всеми отметками, стриками и срывами.${Object.keys(bag.hs).some(i=>store.state.habits[i])?' Те, что уже есть, дополнятся.':''}</p><div class="pair">${key('','data-a="shut"','Отмена')}${key('white','data-a="bring"','Добавить')}</div>`
+  :`${shead('Вставить записи')}<p>Скопируй их в другом трекере: «Ещё», «Скопировать все записи». Потом вставь сюда.</p><textarea id="p-t" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Текст с записями" placeholder="${MARK}…"></textarea><p class="err" role="alert">${E(err)}</p><div class="pair">${`<label class="key">Из файла<input id="p-f" type="file" accept=".txt,text/plain"></label>`}${navigator.clipboard?.readText&&solo?key('white','data-a="clip"','Из буфера'):key('white','data-a="shut"','Закрыть')}</div>`)};
+const got=t=>{bag=unpack(t);pasteSheet(bag?'':'Это не похоже на копию записей. Она начинается со слова «privychki».')};
+const bring=()=>{const o=bag,was={};bag=null;shut();if(!o)return;for(const[i,h]of Object.entries(o.hs)){was[i]=store.state.habits[i];was[i]?store.patch(i,h):store.restore(i,h)}
+  const s0=store.state.settings,s=o.s,own=s.own&&typeof s.own=='object'?s.own:{};store.setSettings({end:Math.min(5,Math.max(0,+s.end||0)),own});go('today');const n=Object.keys(o.hs).length;
+  toast(`Перенёс: ${n} ${pl(n,PV)}`,()=>{for(const i of Object.keys(o.hs)){const c=was[i]&&JSON.parse(JSON.stringify(was[i]));store.remove(i);if(c)store.restore(i,c)}store.setSettings({end:s0.end,own:Object.fromEntries(Object.keys(own).map(k=>[k,s0.own[k]??null]))})})};
+
+/* ---------- 12. Действия ---------- */
+const setDay=(id,k,v)=>{const a=get(id).s;store.patch(id,{log:{[k]:v}});const b=get(id).s;
+  if(b.run>a.run&&[3,7,14,21,30,50,75,100,150,200,300,365].includes(b.run))toast(`${get(id).name}: ${run(b)}`)};
+const mv=(b,d)=>{const h=of(b),L=[...H],i=L.findIndex(x=>x.id==h.id);if(!L[i+d])return;shut();L.splice(i+d,0,L.splice(i,1)[0]);shift(()=>L.forEach((x,n)=>{if(x.h.order!==n+1)store.patch(x.id,{order:n+1})}))};
+const away=id=>{if(root.classList.contains('sheet-on'))shut();if(wait?.id==id)over();if(cr)drop();if(view=='hist'||view=='own'){F=null;go(tab)}};
+const slipSheet=()=>{const h=get(S.id),q=h.q;sheet(`${shead('Сорвался?')}<p>Держался ${big(q.cur)}. ${q.clean>1||q.best>=DAY?'Рекорд и чистые дни останутся, заново пойдёт только отсчёт.':'Начало самое трудное. Просто начни ещё раз.'}</p>
+  <p class="cl">Из-за чего</p><div class="chips">${TIPS_DATA.why.map(w=>key('',`data-a="swhy" data-v="${w.name}" aria-pressed="${S.why==w.name}"`,w.name)).join('')}</div>
+  <p class="cl">Когда</p>${keys('swhen',[['now','Сейчас'],['day','Вчера'],['date','Выбрать']],S.when,'')}${S.when=='date'?`<input id="s-t" type="datetime-local" aria-label="Когда сорвался" value="${S.t}" max="${local(now())}">`:''}<p class="err" role="alert">${E(S.err||'')}</p>
+  <div class="pair" data-id="${h.id}">${key('','data-a="shut"','Нет, держусь')}${key('white','data-a="slipped"','Начать заново')}</div>`)};
+let S=null;
+const A={
+go:b=>go(b.dataset.to),back:()=>go(HOME[view]||'today','',false),shut,leave:()=>leave(),
+undo:()=>{$('#toast').classList.remove('up');const u=undo;undo=null;u?.()},
+menu:b=>sheet(menu(of(b)),'',b),
+hist:b=>{const h=of(b);if(root.classList.contains('sheet-on'))shut();go('hist',h.id)},
+edit:b=>{const h=of(b);if(root.classList.contains('sheet-on'))shut();go('own',h.id)},
+up:b=>mv(b,-1),down:b=>mv(b,1),
+arch:b=>{const h=of(b);away(h.id);shift(()=>store.patch(h.id,{arch:true}));toast(`«${h.name}» в архиве`,()=>shift(()=>store.patch(h.id,{arch:false})))},
+unarc:b=>{const h=of(b);store.patch(h.id,{arch:false});toast(`«${h.name}» снова на главном`)},
+ask:b=>{const h=of(b),a=h.h.arch;if(root.classList.contains('pop-on'))shut();sheet(`${shead(`Удалить «${E(h.name)}»?`)}<p>${h.q?'Отсчёт, рекорд и история пропадут.':'Отметки, стрик и история пропадут.'}${a?'':' Если хочешь просто спрятать, убери в архив.'}</p><div class="pair" data-id="${h.id}">${a?key('','data-a="shut"','Оставить'):key('','data-a="arch"','В архив')}${key('danger','data-a="del"','Удалить')}</div>`)},
+del:b=>{const h=of(b);away(h.id);let c;shift(()=>c=store.remove(h.id));toast(`«${h.name}» удалено`,()=>shift(()=>store.restore(h.id,c)))},
+take:b=>{const p=cat(b.dataset.n);if(has(p.name))return;const id=add(fresh(p));if(p.kind=='quit')setTimeout(()=>get(id)&&view=='today'&&!cr&&sheet(`${shead('Давно держишься?')}<p>Поставлю отсчёт с этого момента. Поменять можно потом в «Изменить».</p><div class="rows" data-id="${id}">${[['0','Начинаю сейчас'],['1','Со вчера'],['7','Уже неделю'],['','Выбрать дату']].map(([v,t])=>`<button class="row" data-p data-a="since" data-v="${v}">${t}</button>`).join('')}</div>`),calm.matches?0:520)},
+since:b=>{const h=of(b),v=b.dataset.v;shut();if(!v)return go('own',h.id);if(+v)store.patch(h.id,{start:now()-v*DAY});toast(+v?`Отсчёт идёт: ${big(v*DAY)}`:'Отсчёт пошёл')},
+hit:b=>{const h=of(b),v=h.v;setDay(h.id,today(),h.goal>1?v+h.step:h.s.today.done?0:1)},
+less:b=>{const h=of(b);setDay(h.id,today(),Math.max(0,h.v-h.step))},
+day:b=>{const h=of(b),k=b.dataset.v;setDay(h.id,k,['on','skip'].includes(Core.cell(h.h,k,now(),end()))?0:h.goal);sheet(menu(get(h.id)),'pop')},
+cycle:b=>{const h=of(b),k=b.dataset.v,c=Core.cell(h.h,k,now(),end());setDay(h.id,k,c=='on'?'s':c=='skip'?0:h.goal)},
+month:b=>{const m=Core.parse(month);month=Core.key(new Date(m.getFullYear(),m.getMonth()+ +b.dataset.v,1));redraw()},
+set:b=>{const f=b.dataset.f,v=b.dataset.v;if(f=='end')return store.setSettings({end:+v});if(f=='swhen'){S.when=v;S.err='';return slipSheet()}F[f]=v;F.err='';refit()},
+wd:b=>{const v=+b.dataset.v;F.days=F.days.includes(v)?F.days.filter(x=>x!=v):[...F.days,v];refit()},
+save:submit,
+addown:()=>{const i=$('#own'),t=i.value.trim();if(!t)return i.focus();i.value='';store.setSettings({own:{[uid()]:t}});toast('Добавил. Покажу, когда будет тянуть')},
+unown:b=>{const k=b.dataset.v,t=store.state.settings.own[k];store.setSettings({own:{[k]:null}});toast('Совет удалён',()=>store.setSettings({own:{[k]:t}}))},
+copy:async()=>{const n=Object.keys(store.state.habits).length;if(!n)return toast('Копировать пока нечего');toast(await put2(pack())?'Скопировал. Теперь вставь в другом трекере или в заметки':'Браузер не дал скопировать. Попробуй ещё раз')},
+file:async()=>{if(!Object.keys(store.state.habits).length)return toast('Сохранять пока нечего');const f=new File([pack()],`Привычки ${today()}.txt`,{type:'text/plain'});if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch{}return}const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3)},
+paste:()=>{bag=null;pasteSheet()},clip:async()=>{try{got(await navigator.clipboard.readText())}catch{$('#p-t')?.focus()}},bring,
+pull:b=>pull(of(b).id),
+why:b=>{wait.why=b.dataset.v;pickTip();turn()},tip:()=>{pickTip();turn()},
+did:b=>{if(!wait.did.includes(wait.tip))wait.did.push(wait.tip);save();b.classList.add('white');b.innerHTML=ic('check',20)+'Сделал';setTimeout(()=>{if(cr&&!cr.out&&wait&&left()){pickTip();turn()}},620)},
+again:()=>{wait={...wait,t:now(),seen:[],why:wait.why||''};save();cr.over=0;turn();beat()},
+passed:()=>{const d=wait.did.map(tipOf).filter(Boolean);if(!d.length)return done([]);
+  sheet(`${shead('Что помогло?')}<p>В следующий раз покажу это первым.</p><div class="chips">${d.map(t=>key('',`data-a="chip" data-v="${E(t.id)}" aria-pressed="${d.length==1}"`,E(t.t))).join('')}</div><div class="pair">${key('','data-a="self"','Само прошло')}${key('white','data-a="helped"','Готово')}</div>`)},
+chip:b=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!='true'),self:()=>done([]),helped:()=>done($$('#sheet .chips [aria-pressed=true]').map(x=>x.dataset.v)),
+slip:b=>{const id=b.closest('[data-id]')?.dataset.id||cr.id;if(root.classList.contains('pop-on'))shut();S={id,why:wait?.id==id?wait.why:'',when:'now',t:local(now())};slipSheet()},
+swhy:b=>{S.why=S.why==b.dataset.v?'':b.dataset.v;slipSheet()},
+slipped:()=>{const h=get(S.id),t={now:now(),day:now()-DAY,date:new Date($('#s-t')?.value||NaN).getTime()}[S.when];
+  if(!isFinite(t)||t>now()){S.err='Укажи время не позже текущего.';return slipSheet()}if(t<h.q.tries[0].from){S.err=`Отсчёт начался ${day(h.q.tries[0].from,{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}, срыв не может быть раньше.`;return slipSheet()}
+  const id=h.id,k=uid(),n=any(TIPS_DATA.after.filter(a=>night()||!/ноч/i.test(a.t)));shut();store.patch(id,{slips:{[k]:{t,why:S.why,note:''}}});if(wait?.id==id)over();
+  const say=()=>sheet(`${shead(E(n.t))}<p>${E(n.d)}</p><div class="pair" data-id="${id}">${key('','data-a="unslip" data-v="'+k+'"','Отменить срыв')}${key('white','data-a="shut"','Дальше')}</div>`);cr?leave(say):setTimeout(say,calm.matches?0:350)},
+unslip:b=>{const h=of(b),k=b.dataset.v,s={...h.h.slips[k]};if(root.classList.contains('sheet-on'))shut();store.patch(h.id,{slips:{[k]:null}});toast('Срыв убран, отсчёт вернулся',()=>store.patch(h.id,{slips:{[k]:s}}))}};
+const done=how=>{const{id,t,why}=wait;if(root.classList.contains('sheet-on'))shut();store.patch(id,{urges:{[uid()]:{t:now(),s:Math.round((now()-t)/1000),why,how}}});const n=get(id).q.urges;over();leave(()=>toast(`${any(TIPS_DATA.won)} Уже ${n} ${pl(n,RAZ)}.`))};
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const i=b.closest('[data-id]');if(i&&!get(i.dataset.id))return;A[b.dataset.a]?.(b)});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id=='form')document.activeElement?.blur();else if(e.target.matches('.addown'))A.addown()});
+document.addEventListener('input',e=>{const f=e.target.dataset.f;if(F&&f)F[f]=e.target.value;if(S&&e.target.id=='s-t')S.t=e.target.value;if(e.target.id=='p-t'&&e.target.value.length>12)got(e.target.value)});
+document.addEventListener('change',e=>{if(e.target.id=='p-f'&&e.target.files[0])e.target.files[0].text().then(got)});
+addEventListener('keydown',e=>{if(e.key=='Escape')root.classList.contains('sheet-on')?shut():cr?leave():DEEP[view]&&A.back()});
+document.addEventListener('toggle',()=>Glass.kick(300),true);
+/* нажатие: стекло чуть надувается под пальцем */
+let dn=null;addEventListener('pointerdown',e=>{const h=e.target.closest('.hit'),b=h?h.parentElement:e.target.closest('[data-p]');if(b&&!b.disabled){dn=[b,performance.now()];b.classList.add('dn')}},{passive:true});
+const lift=()=>{if(!dn)return;const[b,t]=dn;dn=null;setTimeout(()=>{b.classList.remove('dn');Glass.kick(500)},Math.max(0,95-(performance.now()-t)))};for(const n of['pointerup','pointercancel'])addEventListener(n,lift);
+
+/* ---------- 13. Старт ---------- */
+{const t=(v,c)=>`<${c?'button data-a="go" data-to="'+v+'"':'span'} class="tab">${ic(v)}<span class="t">${NAV[v]}</span></${c?'button':'span'}>`;
+$('#nav').innerHTML=`<div class="tabs">${TABS.map(v=>t(v,1)).join('')}</div><div class="lens" aria-hidden="true"><div class="tabs">${TABS.map(v=>t(v)).join('')}</div></div>`;$('#plus').innerHTML=ic('plus',28);$('#nav .tab').setAttribute('aria-current','page')}
+lensFit();Glass.init();
+const begin=()=>{const u=url(),[,v,a]=/^([a-z]+)-?(.*)$/.exec(u)||[];
+  if(wait&&(!get(wait.id)||now()-wait.t>12*HOUR))over();
+  if(hot0?.F&&(!hot0.F.id||store.state.habits[hot0.F.id])){F=hot0.F;go('own',F.id,false)}else go(V[v]&&(v!='hist'||get(a))&&(v!='own'||!a||store.state.habits[a])?v:'today',a,false);
+  ready=true;sig='';if(wait&&(left()||v=='wait'))resume()};
+setInterval(()=>{if(!ready||document.hidden)return;if(today()!=lastDay)return sync();if(!cr||cr.out){fill();nav()}},1000);
+setInterval(()=>document.hidden||beat(),100);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ready){today()!=lastDay?sync():fill();beat()}});
+addEventListener('resize',lensFit);
+let hot0=null;const hot=globalThis.claude?.hot;hot?.snapshot?.(()=>F?{F}:{});
+const start=d=>{hot0=d;store.start()};hot?.ready?hot.ready(start):start(hot?.data);
+requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove('still')));
+/* своя страница: работать без интернета и просить браузер не чистить записи */
+if(solo){if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});navigator.storage?.persist?.().catch(()=>{})}
+}
+</script>
+</body>
+</html>
