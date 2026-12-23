@@ -1,6 +1,6 @@
 // Работа без интернета. Страница открывается из памяти телефона сразу, а свежая версия
 // тихо скачивается и появляется при следующем открытии.
-const CACHE = 'habits-125f77f8';
+const CACHE = 'habits-57b74a50';
 const FILES = ['./', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', event => {
